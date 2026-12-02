@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from 'react';
 import { Icon } from './ui';
 
-const WEBHOOK = process.env.NEXT_PUBLIC_MAKE_WEBHOOK_URL || '';
+const WEBHOOK = process.env.NEXT_PUBLIC_FORM_WEBHOOK_URL || '';
 
 const NEEDS = ['Operations audit', 'CRM setup or clean-up', 'Lead capture & follow-up', 'Client onboarding system', 'AI chat or voice agent', 'Project management & SOPs', 'Lead generation & outreach', 'Finance & reporting', 'Not sure yet'];
 const INDUSTRIES = ['Clinic, med spa or wellness', 'Coach or consultant', 'Real estate', 'Marketing agency', 'Home service business', 'Finance', 'Other'];
@@ -28,11 +28,12 @@ export default function ContactForm({ source }: { source: string }) {
 
     setStatus('sending');
     try {
-      if (!WEBHOOK) throw new Error('NEXT_PUBLIC_MAKE_WEBHOOK_URL is not set');
-      // Sent as a plain form post (no CORS preflight), which Make webhooks parse into fields.
+      if (!WEBHOOK) throw new Error('NEXT_PUBLIC_FORM_WEBHOOK_URL is not set');
+      // Sent as a plain form post. GoHighLevel inbound webhooks read it as named fields.
       const body = new URLSearchParams({ ...data, source, page: window.location.href, submitted_at: new Date().toISOString() });
       body.delete('company_website');
-      await fetch(WEBHOOK, { method: 'POST', mode: 'no-cors', body });
+      const res = await fetch(WEBHOOK, { method: 'POST', body });
+      if (!res.ok) throw new Error(`Webhook replied ${res.status}`);
       form.reset();
       setStatus('sent');
     } catch (err) {

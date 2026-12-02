@@ -12,16 +12,13 @@ npm run build                # static site in ./out
 npm run check                # phone, tablet and desktop check with Playwright (after a build)
 ```
 
-## Contact form to Make
+## Contact form to GoHighLevel
 
-Both forms (home page and Contact page) post to the Make webhook in `NEXT_PUBLIC_MAKE_WEBHOOK_URL`.
+Both forms (home page and Contact page) post to a GoHighLevel workflow with an **Inbound Webhook** trigger. Its URL lives in `NEXT_PUBLIC_FORM_WEBHOOK_URL` (in `.env.local` on your computer, and in Vercel's Environment Variables).
 
-1. In Make, create a scenario that starts with **Webhooks > Custom webhook**. Copy its URL.
-2. Put it in `.env.local` (and in Vercel, see below): `NEXT_PUBLIC_MAKE_WEBHOOK_URL=https://hook.eu2.make.com/...`
-3. Submit the form once so Make learns the fields: `name, email, company, industry, need, budget, tools, message, source, page, submitted_at`.
-4. Add your next modules (Google Sheets row, email to you, GoHighLevel contact, Slack alert).
+Fields sent: `name, email, company, industry, need, budget, tools, message, source, page, submitted_at`.
 
-The form is sent as a standard form post, so no extra setup is needed in Make.
+In the workflow: Inbound Webhook trigger, then **Create/Update Contact** (map name, email, company), then tags, pipeline, instant reply and a notification to you. Any other webhook (n8n, Make, Zapier) also works: just change the URL.
 
 ## Photos from Pexels
 
@@ -47,7 +44,7 @@ Logos come from the `simple-icons` package. Tools it does not include (GoHighLev
 2. In Vercel: **Add New > Project**, import the GitHub repo.
 3. **Root Directory**: `./` if this folder is the root of the repo. If the repo holds it in a sub-folder, pick `sofiyat-site`.
 4. Framework preset: **Next.js** (detected automatically). Build command and output stay on their defaults.
-5. Under **Environment Variables**, add `NEXT_PUBLIC_MAKE_WEBHOOK_URL`.
+5. Under **Environment Variables**, add `NEXT_PUBLIC_FORM_WEBHOOK_URL`.
 6. Deploy. Every push to `main` redeploys.
 
 ## Where things live
