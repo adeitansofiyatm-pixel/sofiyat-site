@@ -1,0 +1,26 @@
+/* Poppins + DM Mono from Google Fonts (substitution — no font binaries supplied) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+/* Values that tokens.json holds (colours, spacing, radii, shadows, sizes, weights, line heights, tracking, layout, blur, font stacks) come from tokens.css; what stays here has no token family. */
+:root{
+--ease-out:cubic-bezier(.2,.7,.2,1);
+--ease-in-out:cubic-bezier(.6,0,.3,1);
+--dur-fast:120ms;
+--dur-base:200ms;
+--dur-slow:360ms;
+--text-display:var(--weight-semibold) var(--size-display)/var(--lh-tight) var(--font-sans);
+--text-h1:var(--weight-semibold) var(--size-h1)/var(--lh-heading) var(--font-sans);
+--text-h2:var(--weight-semibold) var(--size-h2)/var(--lh-heading) var(--font-sans);
+--text-h3:var(--weight-semibold) var(--size-h3)/var(--lh-heading) var(--font-sans);
+--text-h4:var(--weight-semibold) var(--size-h4)/var(--lh-snug) var(--font-sans);
+--text-body-lg:var(--weight-regular) var(--size-body-lg)/var(--lh-body) var(--font-sans);
+--text-body:var(--weight-regular) var(--size-body)/var(--lh-body) var(--font-sans);
+--text-small:var(--weight-regular) var(--size-small)/var(--lh-body) var(--font-sans);
+--text-caption:var(--weight-regular) var(--size-caption)/1.45 var(--font-sans);
+--text-label:var(--weight-medium) var(--size-caption)/1 var(--font-mono);
+}
+html,body{margin:0;background:var(--surface-page);color:var(--text-body);font:var(--text-body);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,h4{color:var(--text-strong);margin:0;letter-spacing:var(--track-heading);text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--text-brand);text-decoration:none}a:hover{color:var(--accent-hover);text-decoration:underline}
+::selection{background:var(--sky-200)}

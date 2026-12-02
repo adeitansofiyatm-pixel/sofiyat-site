@@ -1,0 +1,8 @@
+<!-- @dsCard group="Feedback" height=230 -->
+<div id="root" style="padding:20px"></div>
+<script>
+(function(){var NS=window.SofiyatDesignSystem_52e14a||{};var h=React.createElement;
+var row=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}].concat(a));};var col=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',flexDirection:'column',gap:16}}].concat(a));};
+var T=NS.Toast;function App(){return h('div',{style:{display:'flex',flexDirection:'column',gap:10,maxWidth:380}},h(T,{tone:'success',title:'Message sent',message:"I'll reply within 24 hours.",onClose:function(){}}),h(T,{title:'Calendar connected'}),h(T,{tone:'danger',title:'Webhook failed',message:'Retrying in 30s.'}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));})();
+</script>

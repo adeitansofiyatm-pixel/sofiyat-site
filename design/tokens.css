@@ -1,0 +1,126 @@
+/* Sofiyat Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --blue-50: #F3F8FF;
+  --blue-100: #E6F0FF;
+  --blue-200: #C7DAFF;
+  --blue-400: #6B8FFF;
+  --blue-500: #3D6DFF;
+  --blue-600: #0B44F0;
+  --blue-700: #0634C4;
+  --blue-900: #0A1A4D;
+  --sky-100: #DDF2FB;
+  --sky-200: #BFE7F8;
+  --sky-300: #7CCFF2;
+  --sky-500: #2FAEE0;
+  --ink-900: #0E0E10;
+  --ink-800: #1C1D21;
+  --ink-700: #2E3036;
+  --ink-500: #5C5F68;
+  --ink-400: #8A8D96;
+  --ink-300: #BDC0C7;
+  --ink-200: #E3E5EA;
+  --ink-100: #F1F2F5;
+  --ink-50: #F8F9FA;
+  --white: #FFFFFF;
+  --black: #000000;
+  --green-500: #1F9D6B;
+  --green-100: #DDF4EA;
+  --amber-500: #D98C0A;
+  --amber-100: #FCF0D9;
+  --red-500: #E5484D;
+  --red-100: #FDE4E4;
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-400);
+  --text-brand: var(--blue-500);
+  --text-on-brand: var(--white);
+  --text-headline-soft: var(--blue-400);
+  --surface-page: var(--white);
+  --surface-card: var(--white);
+  --surface-tint: var(--blue-50);
+  --surface-sky: var(--sky-100);
+  --surface-muted: var(--ink-100);
+  --surface-brand: var(--blue-500);
+  --surface-brand-deep: var(--blue-600);
+  --surface-stage: var(--black);
+  --surface-inverse: var(--ink-900);
+  --border-subtle: var(--ink-200);
+  --border-strong: var(--ink-300);
+  --border-brand: var(--blue-500);
+  --accent: var(--blue-500);
+  --accent-hover: var(--blue-600);
+  --accent-press: var(--blue-700);
+  --accent-soft: var(--sky-300);
+  --success: var(--green-500);
+  --success-soft: var(--green-100);
+  --warning: var(--amber-500);
+  --warning-soft: var(--amber-100);
+  --danger: var(--red-500);
+  --danger-soft: var(--red-100);
+  --overlay: rgba(14,14,16,.48);
+  --shadow-1: 0 1px 2px rgba(14,14,16,.06),0 1px 1px rgba(14,14,16,.04);
+  --shadow-2: 0 6px 20px -6px rgba(14,14,16,.12),0 2px 6px rgba(14,14,16,.05);
+  --shadow-3: 0 24px 60px -18px rgba(10,26,77,.28),0 6px 16px rgba(14,14,16,.06);
+  --shadow-brand: 0 10px 30px -10px rgba(61,109,255,.55);
+  --focus-ring: 0 0 0 3px rgba(61,109,255,.28);
+}
+:root {
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --container: 1200px;
+  --gutter: 24px;
+  --nav-height: 68px;
+  --size-display: 88px;
+  --size-h1: 56px;
+  --size-h2: 40px;
+  --size-h3: 28px;
+  --size-h4: 20px;
+  --size-body-lg: 18px;
+  --size-body: 15px;
+  --size-small: 13px;
+  --size-caption: 11px;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --lh-tight: 1.04;
+  --lh-heading: 1.15;
+  --lh-body: 1.55;
+  --lh-snug: 1.35;
+  --track-display: -0.03em;
+  --track-heading: -0.02em;
+  --track-body: 0;
+  --track-label: 0.08em;
+  --blur-overlay: 6px;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 88px; line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; }
+.h1 { font-family: var(--font-sans); font-size: 56px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.h2 { font-family: var(--font-sans); font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.h3 { font-family: var(--font-sans); font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.h4 { font-family: var(--font-sans); font-size: 20px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
+.body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 1.55; font-weight: 400; letter-spacing: 0; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; font-weight: 400; letter-spacing: 0; }
+.small { font-family: var(--font-sans); font-size: 13px; line-height: 1.55; font-weight: 400; letter-spacing: 0; }
+.caption { font-family: var(--font-sans); font-size: 11px; line-height: 1.45; font-weight: 400; letter-spacing: 0; }
+.label { font-family: var(--font-mono); font-size: 11px; line-height: 1; font-weight: 500; letter-spacing: 0.08em; }

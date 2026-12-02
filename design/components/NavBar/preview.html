@@ -1,0 +1,8 @@
+<!-- @dsCard group="Navigation" height=120 -->
+<div id="root" style="padding:20px"></div>
+<script>
+(function(){var NS=window.SofiyatDesignSystem_52e14a||{};var h=React.createElement;
+var row=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}].concat(a));};var col=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',flexDirection:'column',gap:16}}].concat(a));};
+var N=NS.NavBar,B=NS.Button;function App(){var L=[{id:'services',label:'Services'},{id:'work',label:'Work'},{id:'process',label:'Process'},{id:'about',label:'About'}];return h('div',{style:{border:'1px solid var(--border-subtle)',borderRadius:12,overflow:'hidden'}},h(N,{links:L,active:'work',actions:h(B,{size:'sm',iconRight:'chevron-right'},'Book a call')}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));})();
+</script>

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Actions" height=190 -->
+<div id="root" style="padding:20px"></div>
+<script>
+(function(){var NS=window.SofiyatDesignSystem_52e14a||{};var h=React.createElement;
+var row=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}].concat(a));};var col=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',flexDirection:'column',gap:16}}].concat(a));};
+var B=NS.Button;function App(){return col(
+row(h(B,{iconRight:'chevron-right'},'Book a call'),h(B,{variant:'deep'},'Deep'),h(B,{variant:'secondary',icon:'play'},'Watch demo'),h(B,{variant:'ghost',iconRight:'arrow-right'},'See work'),h(B,{disabled:true},'Disabled')),
+row(h(B,{size:'sm'},'Small'),h(B,{size:'md'},'Medium'),h(B,{size:'lg',iconRight:'arrow-right'},'Large')),
+h('div',{style:{display:'flex',gap:12,background:'var(--surface-brand)',padding:14,borderRadius:'var(--radius-lg)'}},h(B,{variant:'inverse',iconRight:'chevron-right'},'Get started')));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));})();
+</script>

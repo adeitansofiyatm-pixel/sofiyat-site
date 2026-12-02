@@ -1,0 +1,141 @@
+import Link from 'next/link';
+import { cases, reviews, steps, services, type Case } from '@/lib/content';
+import { Badge, ButtonLink, Eyebrow, Icon, Photo, Quote } from './ui';
+import ContactForm from './ContactForm';
+
+export function CaseCard({ c }: { c: Case }) {
+  return (
+    <article className={`case case-${c.tone}`}>
+      <Photo id={`case-${c.id}`} label="Project screenshot" className="case-img" />
+      <div className="case-body">
+        <Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>
+        <h3>{c.t}</h3>
+        <p className="case-client">{c.client}</p>
+        <p className="case-problem">{c.problem}</p>
+        <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
+        <p className="case-result"><b>Result:</b> {c.result}</p>
+      </div>
+    </article>
+  );
+}
+
+export function WorkSection({ limit }: { limit?: number }) {
+  const list = limit ? cases.slice(0, limit) : cases;
+  return (
+    <section id="work" className="stage">
+      <div className="wrap">
+        <div className="section-head section-head-split">
+          <div>
+            <Eyebrow onBrand>Selected work</Eyebrow>
+            <h2 className="h-on-dark">Real systems for real businesses.</h2>
+          </div>
+          <a className="btn btn-inverse btn-md" href="https://youtube.com/playlist?list=PLSP-9s5ajIug" target="_blank" rel="noopener noreferrer">Watch the walkthroughs<Icon name="play" size={16} /></a>
+        </div>
+        <div className="cases">{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
+      </div>
+    </section>
+  );
+}
+
+export function Reviews() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <Eyebrow>Client reviews</Eyebrow>
+          <h2>Clients come back. <span className="soft">Most of my work is rehires across project phases.</span></h2>
+        </div>
+        <div className="reviews">
+          {reviews.map((r, i) => <Quote key={i} author={r.author} role={r.role} tone={i === 0 ? 'sky' : 'white'}>{r.quote}</Quote>)}
+        </div>
+        <div className="reviews-foot">
+          <span className="stars" aria-label="5 out of 5">★★★★★</span>
+          <span>Top Rated on Upwork · 100% Job Success · Identity verified</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Process() {
+  return (
+    <section id="process" className="section">
+      <div className="wrap process">
+        <div>
+          <Eyebrow>How we work</Eyebrow>
+          <h2>Simple, clear, handed over<span className="dot">.</span></h2>
+          <p className="lead">You always know what is being built, why, and what it will fix. Nothing goes live until it is tested with real scenarios.</p>
+        </div>
+        <ol className="rail">
+          {steps.map(([a, b, c], i) => (
+            <li key={a} className={i === 0 ? 'on' : ''}>
+              <div className="rail-label"><b>{a}</b><span>{b}</span></div>
+              <div className="rail-line" aria-hidden="true" />
+              <p>{c}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function ServiceCards({ limit }: { limit?: number }) {
+  const list = limit ? services.slice(0, limit) : services;
+  return (
+    <div className="service-grid">
+      {list.map((s) => (
+        <Link key={s.slug} href={`/services#${s.slug}`} className="service-card">
+          <span className="icon-tile"><Icon name={s.icon} size={22} /></span>
+          <h3>{s.t}</h3>
+          <p>{s.short}</p>
+          <span className="more">Learn more<Icon name="arrow-right" size={14} /></span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function ContactSection({ source, heading = "Let's fix your follow-up." }: { source: string; heading?: string }) {
+  return (
+    <section id="contact" className="section section-contact">
+      <div className="wrap contact-grid">
+        <div className="contact-side">
+          <div>
+            <Eyebrow>Free operations audit</Eyebrow>
+            <h2>{heading}</h2>
+            <p className="lead">Tell me what you are working with. I will reply within 24 hours with where I would start and what it would fix first. No hard sell.</p>
+            <ul className="checks checks-lg">
+              <li><Icon name="check" size={18} />A 30-minute call to map your current process</li>
+              <li><Icon name="check" size={18} />The three fixes that would save you the most time</li>
+              <li><Icon name="check" size={18} />A clear quote before any work starts</li>
+            </ul>
+          </div>
+          <Photo id="contact" label="Photo: friendly video call at a desk" className="contact-img" />
+        </div>
+        <div className="contact-card">
+          <ContactForm source={source} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({ title, text }: { title: string; text: string }) {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div className="cta-band">
+          <div>
+            <h2 className="h-on-dark">{title}</h2>
+            <p>{text}</p>
+          </div>
+          <div className="cta-actions">
+            <ButtonLink href="/contact" variant="inverse" size="lg" iconRight="chevron-right">Book a free audit</ButtonLink>
+            <ButtonLink href="/services" variant="deep" size="lg">See services</ButtonLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

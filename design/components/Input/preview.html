@@ -1,0 +1,8 @@
+<!-- @dsCard group="Forms" height=200 -->
+<div id="root" style="padding:20px"></div>
+<script>
+(function(){var NS=window.SofiyatDesignSystem_52e14a||{};var h=React.createElement;
+var row=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}].concat(a));};var col=function(){var a=[].slice.call(arguments);return h.apply(null,['div',{style:{display:'flex',flexDirection:'column',gap:16}}].concat(a));};
+var I=NS.Input;function App(){return h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}},h(I,{label:'Work email',icon:'mail',placeholder:'you@agency.com'}),h(I,{label:'Phone',icon:'phone',hint:'Optional \u2014 for a quick WhatsApp reply'}),h(I,{label:'Website',defaultValue:'not-a-url',error:'Enter a full URL, e.g. https://\u2026'}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));})();
+</script>
