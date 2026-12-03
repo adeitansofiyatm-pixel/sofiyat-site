@@ -46,10 +46,11 @@
     "pexelsId": 6476257
   },
   "industry-homeservice": {
-    "src": "https://images.pexels.com/photos/8486972/pexels-photo-8486972.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Home service professional in safety gear holding a wrench",
-    "url": "https://www.pexels.com/photo/8486972/",
-    "pexelsId": 8486972
+    "src": "/images/pexels/industry-homeservice.jpg",
+    "alt": "Home service team in uniform arriving at a client's house with their equipment",
+    "url": "https://www.pexels.com/photo/6196685/",
+    "pexelsId": 6196685,
+    "photographer": "Tima Miroshnichenko"
   },
   "industry-finance": {
     "src": "https://images.pexels.com/photos/8292840/pexels-photo-8292840.jpeg?auto=compress&cs=tinysrgb&w=1200",
