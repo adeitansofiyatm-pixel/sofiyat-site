@@ -93,5 +93,13 @@
     "alt": "Interior designers reviewing fabric swatches",
     "url": "https://www.pexels.com/photo/6580555/",
     "pexelsId": 6580555
+  },
+  "case-ghl-routing": {
+    "src": "/images/work/ghl-lead-routing.jpg",
+    "alt": "GoHighLevel workflow that branches new leads by source: SEO, website page and blog post"
+  },
+  "case-airtable-inventory": {
+    "src": "/images/work/airtable-inventory.jpg",
+    "alt": "Airtable inventory and sales base with products, suppliers, prices, categories and stock"
   }
 }

@@ -103,6 +103,15 @@ export const services = [
     gets: ['Invoicing and payment follow-ups', 'Accounting synced with projects and CRM', 'Live dashboards for revenue and marketing'],
     tools: ['QuickBooks', 'Xero', 'Looker Studio', 'GA4', 'Google Ads'],
   },
+  {
+    slug: 'executive-assistant',
+    icon: 'briefcase',
+    t: 'Executive & virtual assistance',
+    short: 'Your inbox, calendar and admin handled, so you can focus on clients.',
+    long: 'Hands-on support for busy founders: inbox and calendar management, scheduling, travel itineraries, documents, CRM updates and follow-ups, with simple automations that take repeat tasks off your plate.',
+    gets: ['Inbox, calendar and appointment management', 'Travel itineraries, documents and meeting prep', 'CRM updates, reminders and weekly task reports'],
+    tools: ['Google Workspace', 'Microsoft 365', 'Calendly', 'Slack', 'Notion', 'Canva'],
+  },
 ];
 
 export const industries = [
@@ -118,6 +127,26 @@ export type Case = { id: string; tag: string; client: string; t: string; problem
 
 export const cases: Case[] = [
   {
+    id: 'ghl-routing',
+    tag: 'GoHighLevel workflow',
+    client: 'Lead follow-up by source',
+    t: 'Every lead gets the follow-up that fits',
+    problem: 'Leads from SEO, the website and blog posts were all getting the same generic follow-up.',
+    built: ['Workflow that branches new leads by where they came from', 'Tags added automatically for each source', 'SMS follow-up, wait steps and split testing', 'Shared steps reused across branches to keep it simple'],
+    result: 'Each lead gets a message that matches how they found the business, with no manual sorting.',
+    tone: 'brand',
+  },
+  {
+    id: 'airtable-inventory',
+    tag: 'Airtable',
+    client: 'Inventory & sales management',
+    t: 'Stock, suppliers and sales in one base',
+    problem: 'Products, suppliers, stock levels and sales were tracked in separate sheets that never matched.',
+    built: ['Linked tables for products, suppliers, inventory, sales and orders', 'Cost, selling price and reorder levels for every product', 'Views for tracking, categories, calendar and product images', 'Totals for stock and sales value at a glance'],
+    result: 'The owner sees what is in stock, what sold and who to reorder from in one place.',
+    tone: 'sky',
+  },
+  {
     id: 'grant',
     tag: 'GoHighLevel + AI',
     client: 'IntelicoreAI, grant-funding startup (Canada)',
@@ -125,7 +154,7 @@ export const cases: Case[] = [
     problem: 'The team needed one system to qualify applicants, match them to grants and deliver three service tiers.',
     built: ['Website, 3-tier membership and online courses in GoHighLevel', '52-field intake form and 12-stage pipeline', 'Lead routing by source, contracts and invoices sent automatically', 'AI grant matching and document screening with n8n and the Anthropic API'],
     result: 'Every applicant moves from first visit to active client on one platform. Built over 806 hours across several rehired phases.',
-    tone: 'brand',
+    tone: 'default',
   },
   {
     id: 'onboarding',
@@ -135,7 +164,7 @@ export const cases: Case[] = [
     problem: 'Every new client meant copying details, creating Drive folders, writing welcome emails and telling the team in Slack.',
     built: ['One onboarding form that triggers the whole flow', 'Airtable client record created automatically', 'Drive folder and sub-folders built and shared', 'Personal welcome email and Slack alert to the team'],
     result: 'Every client is set up the same way, right after signing up, with no manual steps.',
-    tone: 'sky',
+    tone: 'tint',
   },
   {
     id: 'chatbot',

@@ -8,7 +8,7 @@ const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/wpSkrX0zlZtC
 const ENV_WEBHOOK = (process.env.NEXT_PUBLIC_FORM_WEBHOOK_URL || '').trim();
 const WEBHOOK = ENV_WEBHOOK.startsWith('https://') ? ENV_WEBHOOK : DEFAULT_WEBHOOK;
 
-const NEEDS = ['Operations audit', 'CRM setup or clean-up', 'Lead capture & follow-up', 'Client onboarding system', 'AI chat or voice agent', 'Project management & SOPs', 'Lead generation & outreach', 'Finance & reporting', 'Not sure yet'];
+const NEEDS = ['Operations audit', 'CRM setup or clean-up', 'Lead capture & follow-up', 'Client onboarding system', 'AI chat or voice agent', 'Project management & SOPs', 'Lead generation & outreach', 'Finance & reporting', 'Executive or virtual assistance', 'Not sure yet'];
 const INDUSTRIES = ['Clinic, med spa or wellness', 'Coach or consultant', 'Real estate', 'Marketing agency', 'Home service business', 'Finance', 'Other'];
 const BUDGETS = ['Under $1,000', '$1,000 to $3,000', '$3,000 to $7,500', '$7,500+', 'Not sure yet'];
 

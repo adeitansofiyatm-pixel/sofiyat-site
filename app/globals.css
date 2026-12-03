@@ -345,3 +345,4 @@ img.hero-img { object-position: center 25%; background: #E5E7EB; }
 img.portrait { object-position: center 15%; background: var(--cream-200); }
 .footer-bottom a { color: var(--ink-300); text-decoration: underline; }
 img.industry-img { object-position: center 35%; }
+img.case-img[src^="/images/work/"] { height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #fff; border-bottom: 1px solid rgba(15,27,61,.08); }
