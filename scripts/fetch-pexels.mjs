@@ -1,5 +1,6 @@
 // Downloads brand-fitting photos from Pexels into public/images/pexels and records them in lib/images.json.
-// Usage: put PEXELS_API_KEY=... in .env.local, then run: npm run images
+// Runs before every build (see package.json). With PEXELS_API_KEY set (Vercel env var or .env.local) it downloads photos;
+// without it the site keeps its placeholders. Locally: npm run images
 // Re-run any time; delete an entry from lib/images.json (or its file) to fetch a fresh photo for it.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,11 +14,10 @@ for (const f of ['.env.local', '.env']) {
   }
 }
 const KEY = process.env.PEXELS_API_KEY;
-if (!KEY) { console.error('Missing PEXELS_API_KEY. Add it to .env.local (see README).'); process.exit(1); }
+if (!KEY) { console.log('No PEXELS_API_KEY set: keeping placeholders. Add the key in Vercel or .env.local to download photos.'); process.exit(0); }
 
 // id: where it is used on the site. Bright, warm, real people at work, per the design system's imagery rule.
 const SHOTS = {
-  hero: { q: 'businesswoman laptop smiling office', o: 'portrait' },
   'services-hero': { q: 'small business team planning laptop', o: 'landscape' },
   contact: { q: 'woman video call laptop desk', o: 'landscape' },
   'industry-clinic': { q: 'medical spa reception', o: 'landscape' },
@@ -43,13 +43,15 @@ const used = new Set(Object.values(manifest).map((m) => m.pexelsId));
 for (const [id, { q, o }] of Object.entries(SHOTS)) {
   if (manifest[id] && fs.existsSync(path.join(root, 'public', manifest[id].src))) { console.log(`skip  ${id} (already have one)`); continue; }
   const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=${o}&per_page=15`;
-  const res = await fetch(url, { headers: { Authorization: KEY } });
+  let res;
+  try { res = await fetch(url, { headers: { Authorization: KEY } }); } catch (e) { console.error(`fail  ${id}: ${e.message}`); continue; }
   if (!res.ok) { console.error(`fail  ${id}: Pexels replied ${res.status}`); continue; }
   const { photos = [] } = await res.json();
   const photo = photos.find((p) => !used.has(p.id));
   if (!photo) { console.error(`none  ${id}: no results for "${q}"`); continue; }
   used.add(photo.id);
-  const img = await fetch(photo.src.large2x);
+  const img = await fetch(photo.src.large);
+  if (!img.ok) { console.error(`fail  ${id}: image download ${img.status}`); continue; }
   const file = `${id}.jpg`;
   fs.writeFileSync(path.join(outDir, file), Buffer.from(await img.arrayBuffer()));
   manifest[id] = { src: `/images/pexels/${file}`, alt: photo.alt || q, photographer: photo.photographer, url: photo.url, pexelsId: photo.id };

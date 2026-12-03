@@ -4,7 +4,7 @@
   "description": "Sofiyat Adeitan business operations and automation website",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/fetch-pexels.mjs && next build",
     "start": "npx serve out",
     "images": "node scripts/fetch-pexels.mjs",
     "check": "node scripts/check-viewports.mjs"

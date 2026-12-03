@@ -26,7 +26,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-bottom">
         <span>© {new Date().getFullYear()} Sofiyat Adeitan</span>
-        <span>Working hours overlap US, UK and Australian mornings</span>
+        <span>Working hours overlap US, UK and Australian mornings · Photos from <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a></span>
       </div>
     </footer>
   );

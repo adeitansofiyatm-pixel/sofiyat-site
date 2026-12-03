@@ -343,3 +343,4 @@ h3 { font: var(--text-h4); }
 /* Portrait photos: keep the face in frame */
 img.hero-img { object-position: center 25%; background: #E5E7EB; }
 img.portrait { object-position: center 15%; background: var(--cream-200); }
+.footer-bottom a { color: var(--ink-300); text-decoration: underline; }
