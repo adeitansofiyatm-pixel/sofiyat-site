@@ -71,10 +71,8 @@
     "pexelsId": 7413983
   },
   "case-chatbot": {
-    "src": "https://images.pexels.com/photos/6084065/pexels-photo-6084065.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Woman in a headscarf using her smartphone",
-    "url": "https://www.pexels.com/photo/6084065/",
-    "pexelsId": 6084065
+    "src": "/images/work/flowlogicai-website.jpg",
+    "alt": "FlowLogicAI website home page built in GoHighLevel, with a Book a free call button"
   },
   "case-fintech": {
     "src": "https://images.pexels.com/photos/7876739/pexels-photo-7876739.jpeg?auto=compress&cs=tinysrgb&w=1200",
