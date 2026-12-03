@@ -2,9 +2,11 @@
 import { useState, type FormEvent } from 'react';
 import { Icon } from './ui';
 
-// GoHighLevel inbound webhook. A NEXT_PUBLIC_FORM_WEBHOOK_URL environment variable overrides it.
+// GoHighLevel inbound webhook. A NEXT_PUBLIC_FORM_WEBHOOK_URL environment variable overrides it if it is a full https:// address.
 // This URL is public by nature (the browser sends to it), so it is safe in the code.
-const WEBHOOK = process.env.NEXT_PUBLIC_FORM_WEBHOOK_URL || 'https://services.leadconnectorhq.com/hooks/wpSkrX0zlZtCaaJ8TXKa/webhook-trigger/46367d72-e1b2-470f-beb0-fafb8b70d80e';
+const DEFAULT_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/wpSkrX0zlZtCaaJ8TXKa/webhook-trigger/46367d72-e1b2-470f-beb0-fafb8b70d80e';
+const ENV_WEBHOOK = (process.env.NEXT_PUBLIC_FORM_WEBHOOK_URL || '').trim();
+const WEBHOOK = ENV_WEBHOOK.startsWith('https://') ? ENV_WEBHOOK : DEFAULT_WEBHOOK;
 
 const NEEDS = ['Operations audit', 'CRM setup or clean-up', 'Lead capture & follow-up', 'Client onboarding system', 'AI chat or voice agent', 'Project management & SOPs', 'Lead generation & outreach', 'Finance & reporting', 'Not sure yet'];
 const INDUSTRIES = ['Clinic, med spa or wellness', 'Coach or consultant', 'Real estate', 'Marketing agency', 'Home service business', 'Finance', 'Other'];
