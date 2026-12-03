@@ -41,7 +41,7 @@ const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manife
 const used = new Set(Object.values(manifest).map((m) => m.pexelsId));
 
 for (const [id, { q, o }] of Object.entries(SHOTS)) {
-  if (manifest[id] && fs.existsSync(path.join(root, 'public', manifest[id].src))) { console.log(`skip  ${id} (already have one)`); continue; }
+  if (manifest[id] && (/^https?:/.test(manifest[id].src) || fs.existsSync(path.join(root, 'public', manifest[id].src)))) { console.log(`skip  ${id} (already have one)`); continue; }
   const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&orientation=${o}&per_page=15`;
   let res;
   try { res = await fetch(url, { headers: { Authorization: KEY } }); } catch (e) { console.error(`fail  ${id}: ${e.message}`); continue; }

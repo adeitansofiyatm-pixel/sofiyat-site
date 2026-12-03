@@ -6,5 +6,89 @@
   "hero": {
     "src": "/images/sofiyat-portrait.jpg",
     "alt": "Sofiyat Adeitan, business operations and automation specialist"
+  },
+  "services-hero": {
+    "src": "https://images.pexels.com/photos/7710156/pexels-photo-7710156.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Business team discussing strategy around a laptop",
+    "url": "https://www.pexels.com/photo/7710156/",
+    "pexelsId": 7710156
+  },
+  "contact": {
+    "src": "https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Woman on a video call with a laptop, taking notes",
+    "url": "https://www.pexels.com/photo/4226140/",
+    "pexelsId": 4226140
+  },
+  "industry-clinic": {
+    "src": "https://images.pexels.com/photos/7755676/pexels-photo-7755676.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Smiling receptionist welcoming a client at a salon front desk",
+    "url": "https://www.pexels.com/photo/7755676/",
+    "pexelsId": 7755676
+  },
+  "industry-coach": {
+    "src": "https://images.pexels.com/photos/935949/pexels-photo-935949.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Two people in a relaxed one-to-one business conversation",
+    "url": "https://www.pexels.com/photo/935949/",
+    "pexelsId": 935949
+  },
+  "industry-realestate": {
+    "src": "https://images.pexels.com/photos/8292826/pexels-photo-8292826.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Real estate agent showing a buyer around a new home",
+    "url": "https://www.pexels.com/photo/8292826/",
+    "pexelsId": 8292826
+  },
+  "industry-agency": {
+    "src": "https://images.pexels.com/photos/6476257/pexels-photo-6476257.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Marketing team collaborating with laptops in a modern office",
+    "url": "https://www.pexels.com/photo/6476257/",
+    "pexelsId": 6476257
+  },
+  "industry-homeservice": {
+    "src": "https://images.pexels.com/photos/8486972/pexels-photo-8486972.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Home service professional in safety gear holding a wrench",
+    "url": "https://www.pexels.com/photo/8486972/",
+    "pexelsId": 8486972
+  },
+  "industry-finance": {
+    "src": "https://images.pexels.com/photos/8292840/pexels-photo-8292840.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Mortgage broker meeting a client with a laptop",
+    "url": "https://www.pexels.com/photo/8292840/",
+    "pexelsId": 8292840
+  },
+  "case-grant": {
+    "src": "https://images.pexels.com/photos/7550304/pexels-photo-7550304.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Startup team working together on laptops",
+    "url": "https://www.pexels.com/photo/7550304/",
+    "pexelsId": 7550304
+  },
+  "case-onboarding": {
+    "src": "https://images.pexels.com/photos/7413983/pexels-photo-7413983.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "New client welcomed with a handshake in a modern office",
+    "url": "https://www.pexels.com/photo/7413983/",
+    "pexelsId": 7413983
+  },
+  "case-chatbot": {
+    "src": "https://images.pexels.com/photos/6084065/pexels-photo-6084065.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Woman in a headscarf using her smartphone",
+    "url": "https://www.pexels.com/photo/6084065/",
+    "pexelsId": 6084065
+  },
+  "case-fintech": {
+    "src": "https://images.pexels.com/photos/7876739/pexels-photo-7876739.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Finance team collaborating in a bright office",
+    "url": "https://www.pexels.com/photo/7876739/",
+    "pexelsId": 7876739
+  },
+  "case-clinic": {
+    "src": "https://images.pexels.com/photos/6809658/pexels-photo-6809658.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Patient speaking with a receptionist at a modern clinic",
+    "url": "https://www.pexels.com/photo/6809658/",
+    "pexelsId": 6809658
+  },
+  "case-design-firm": {
+    "src": "https://images.pexels.com/photos/6580555/pexels-photo-6580555.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Interior designers reviewing fabric swatches",
+    "url": "https://www.pexels.com/photo/6580555/",
+    "pexelsId": 6580555
   }
 }
