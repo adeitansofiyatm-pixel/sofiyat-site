@@ -157,6 +157,16 @@ export const cases: Case[] = [
     tone: 'default',
   },
   {
+    id: 'n8n-blog',
+    tag: 'n8n + AI',
+    client: 'Automated blog system',
+    t: 'From topic to published blog post',
+    problem: 'Writing, illustrating and publishing every blog post by hand took hours each week.',
+    built: ['Webhook, filter and switch that route each new topic request', 'AI agent with Perplexity research and a chain of writing and editing steps', 'Images handled and uploaded, then the post created in WordPress', 'Every published post logged in Google Sheets'],
+    result: 'A new post goes from topic to published on WordPress, with a record kept, without manual copying.',
+    tone: 'tint',
+  },
+  {
     id: 'onboarding',
     tag: 'Client onboarding',
     client: 'Marketing startup',

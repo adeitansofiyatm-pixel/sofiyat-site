@@ -101,5 +101,9 @@
   "case-airtable-inventory": {
     "src": "/images/work/airtable-inventory.jpg",
     "alt": "Airtable inventory and sales base with products, suppliers, prices, categories and stock"
+  },
+  "case-n8n-blog": {
+    "src": "/images/work/n8n-blog-system.jpg",
+    "alt": "n8n workflow that researches, writes, illustrates and publishes blog posts to WordPress, then logs them in Google Sheets"
   }
 }
