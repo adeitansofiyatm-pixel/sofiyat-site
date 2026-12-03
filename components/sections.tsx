@@ -9,11 +9,12 @@ export function CaseCard({ c }: { c: Case }) {
       <Photo id={`case-${c.id}`} label="Project screenshot" className="case-img" />
       <div className="case-body">
         <Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>
-        <h3>{c.t}</h3>
+        <h3><Link href={`/case-studies/${c.id}/`} className="case-link">{c.t}</Link></h3>
         <p className="case-client">{c.client}</p>
         <p className="case-problem">{c.problem}</p>
         <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
         <p className="case-result"><b>Result:</b> {c.result}</p>
+        <Link href={`/case-studies/${c.id}/`} className="case-more" aria-hidden="true" tabIndex={-1}>Read the case study<Icon name="arrow-right" size={16} /></Link>
       </div>
     </article>
   );
@@ -32,6 +33,9 @@ export function WorkSection({ limit }: { limit?: number }) {
           <a className="btn btn-inverse btn-md" href="https://youtube.com/playlist?list=PLSP-9s5ajIug" target="_blank" rel="noopener noreferrer">Watch the walkthroughs<Icon name="play" size={16} /></a>
         </div>
         <div className="cases">{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
+        {limit && cases.length > limit && (
+          <div className="cases-foot"><ButtonLink href="/case-studies/" variant="inverse" size="lg" iconRight="chevron-right">See all {cases.length} case studies</ButtonLink></div>
+        )}
       </div>
     </section>
   );

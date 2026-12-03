@@ -11,6 +11,7 @@ export const site = {
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
+  { href: '/case-studies', label: 'Case Studies' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -123,7 +124,7 @@ export const industries = [
   { key: 'finance', t: 'Finance & lending', d: 'Onboarding, loan stages, payment reminders and missing-document chasers in one workspace.' },
 ];
 
-export type Case = { id: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint' };
+export type Case = { id: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[] };
 
 export const cases: Case[] = [
   {
@@ -135,6 +136,7 @@ export const cases: Case[] = [
     built: ['Workflow that branches new leads by where they came from', 'Tags added automatically for each source', 'SMS follow-up, wait steps and split testing', 'Shared steps reused across branches to keep it simple'],
     result: 'Each lead gets a message that matches how they found the business, with no manual sorting.',
     tone: 'brand',
+    tools: ['GoHighLevel', 'Workflows', 'SMS'],
   },
   {
     id: 'airtable-inventory',
@@ -145,6 +147,7 @@ export const cases: Case[] = [
     built: ['Linked tables for products, suppliers, inventory, sales and orders', 'Cost, selling price and reorder levels for every product', 'Views for tracking, categories, calendar and product images', 'Totals for stock and sales value at a glance'],
     result: 'The owner sees what is in stock, what sold and who to reorder from in one place.',
     tone: 'sky',
+    tools: ['Airtable'],
   },
   {
     id: 'grant',
@@ -155,6 +158,7 @@ export const cases: Case[] = [
     built: ['Website, 3-tier membership and online courses in GoHighLevel', '52-field intake form and 12-stage pipeline', 'Lead routing by source, contracts and invoices sent automatically', 'AI grant matching and document screening with n8n and the Anthropic API'],
     result: 'Every applicant moves from first visit to active client on one platform. Built over 806 hours across several rehired phases.',
     tone: 'default',
+    tools: ['GoHighLevel', 'n8n', 'Anthropic API'],
   },
   {
     id: 'n8n-blog',
@@ -165,6 +169,7 @@ export const cases: Case[] = [
     built: ['Webhook, filter and switch that route each new topic request', 'AI agent with Perplexity research and a chain of writing and editing steps', 'Images handled and uploaded, then the post created in WordPress', 'Every published post logged in Google Sheets'],
     result: 'A new post goes from topic to published on WordPress, with a record kept, without manual copying.',
     tone: 'tint',
+    tools: ['n8n', 'OpenAI', 'Perplexity', 'WordPress', 'Google Sheets'],
   },
   {
     id: 'onboarding',
@@ -175,6 +180,7 @@ export const cases: Case[] = [
     built: ['One onboarding form that triggers the whole flow', 'Airtable client record created automatically', 'Drive folder and sub-folders built and shared', 'Personal welcome email and Slack alert to the team'],
     result: 'Every client is set up the same way, right after signing up, with no manual steps.',
     tone: 'tint',
+    tools: ['Airtable', 'Google Drive', 'Slack'],
   },
   {
     id: 'chatbot',
@@ -185,6 +191,7 @@ export const cases: Case[] = [
     built: ['Website built inside GoHighLevel', 'Conversation AI that qualifies each visitor', 'Discovery call booked inside the chat, with confirmations', 'Sales team alerted and contact saved to the CRM'],
     result: 'Visitors go from first chat to a booked discovery call with no waiting.',
     tone: 'default',
+    tools: ['GoHighLevel', 'Conversation AI'],
   },
   {
     id: 'fintech',
@@ -195,6 +202,7 @@ export const cases: Case[] = [
     built: ['4 linked boards: onboarding, loans, payments, support', 'Automations that move customers between stages', 'Reminders for missing documents', 'Dashboards for approvals and overdue payments'],
     result: 'The whole team sees each customer from enquiry to final repayment.',
     tone: 'tint',
+    tools: ['Monday.com'],
   },
   {
     id: 'clinic',
