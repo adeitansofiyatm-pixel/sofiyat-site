@@ -20,10 +20,11 @@
     "pexelsId": 4226140
   },
   "industry-clinic": {
-    "src": "https://images.pexels.com/photos/7755676/pexels-photo-7755676.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Smiling receptionist welcoming a client at a salon front desk",
-    "url": "https://www.pexels.com/photo/7755676/",
-    "pexelsId": 7755676
+    "src": "/images/pexels/industry-clinic.jpg",
+    "alt": "Smiling clinic team at the front desk, with a nurse holding a clipboard",
+    "url": "https://www.pexels.com/photo/6129145/",
+    "pexelsId": 6129145,
+    "photographer": "RDNE Stock project"
   },
   "industry-coach": {
     "src": "https://images.pexels.com/photos/935949/pexels-photo-935949.jpeg?auto=compress&cs=tinysrgb&w=1200",
