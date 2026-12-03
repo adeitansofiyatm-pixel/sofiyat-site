@@ -27,10 +27,11 @@
     "photographer": "RDNE Stock project"
   },
   "industry-coach": {
-    "src": "https://images.pexels.com/photos/935949/pexels-photo-935949.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Two people in a relaxed one-to-one business conversation",
-    "url": "https://www.pexels.com/photo/935949/",
-    "pexelsId": 935949
+    "src": "/images/pexels/industry-coach.jpg",
+    "alt": "Consultant walking two clients through a sales report over coffee",
+    "url": "https://www.pexels.com/photo/23496881/",
+    "pexelsId": 23496881,
+    "photographer": "SilverKblack"
   },
   "industry-realestate": {
     "src": "https://images.pexels.com/photos/8292826/pexels-photo-8292826.jpeg?auto=compress&cs=tinysrgb&w=1200",
