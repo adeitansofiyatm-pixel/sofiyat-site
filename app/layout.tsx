@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Sofiyat | Business Operations & Automation', description: 'CRM, lead follow-up, onboarding and AI systems for small and medium businesses.', type: 'website' },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#3D6DFF' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0F1B3D' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

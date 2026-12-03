@@ -1,1 +1,10 @@
-{}
+{
+  "about-portrait": {
+    "src": "/images/sofiyat-portrait.jpg",
+    "alt": "Sofiyat Adeitan, business operations and automation specialist"
+  },
+  "hero": {
+    "src": "/images/sofiyat-portrait.jpg",
+    "alt": "Sofiyat Adeitan, business operations and automation specialist"
+  }
+}

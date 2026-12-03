@@ -15,7 +15,7 @@ export default function Home() {
               <Badge tone="onBrand">Upwork Top Rated</Badge>
             </div>
             <div>
-              <h1 className="hero-title">Less busywork. More booked clients.</h1>
+              <h1 className="hero-title">Less busywork. <span className="hl">More booked clients.</span></h1>
               <p className="hero-sub">I map how your business really runs, then build the CRM, automations and AI systems that capture every lead, follow up for you and keep your team on track.</p>
               <div className="hero-ctas">
                 <ButtonLink href="#contact" variant="inverse" size="lg" iconRight="chevron-right">Book a free audit</ButtonLink>
