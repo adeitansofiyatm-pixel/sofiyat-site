@@ -1,6 +1,6 @@
 export const site = {
   name: 'Sofiyat',
-  url: 'https://sofiyatadeitan.com',
+  url: 'https://www.sofiyatadeitan.com',
   fullName: 'Sofiyat Adeitan',
   role: 'Business Operations & Automation Specialist',
   email: 'adeitanmotunrayos@gmail.com',
