@@ -6,6 +6,8 @@
 //                   so the thank-you email to the lead is skipped until RESEND_FROM uses your verified domain.
 import { NextResponse } from 'next/server';
 
+// RESEN_API_KEY is accepted too (the Vercel variable was saved with that spelling).
+const API_KEY = process.env.RESEND_API_KEY || process.env.RESEN_API_KEY;
 const NOTIFY = process.env.NOTIFY_EMAIL || 'adeitanmotunrayos@gmail.com';
 const FROM = process.env.RESEND_FROM || 'Sofiyat Website <onboarding@resend.dev>';
 const FIELDS = ['name', 'email', 'company', 'industry', 'need', 'budget', 'tools', 'message', 'source', 'page'] as const;
@@ -15,7 +17,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 async function send(payload: Record<string, unknown>) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
   if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || !d.message) {
     return NextResponse.json({ ok: false, error: 'Missing name, email or message' }, { status: 400 });
   }
-  if (!process.env.RESEND_API_KEY) return NextResponse.json({ ok: false, skipped: 'RESEND_API_KEY not set', from: FROM.replace(/^.*</, '<') }, { status: 503 });
+  if (!API_KEY) return NextResponse.json({ ok: false, skipped: 'RESEND_API_KEY not set', from: FROM.replace(/^.*</, '<') }, { status: 503 });
 
   const rows = FIELDS.filter((f) => d[f] && f !== 'message')
     .map((f) => `<tr><td style="padding:6px 12px 6px 0;color:#6B7280;text-transform:capitalize">${f}</td><td style="padding:6px 0;color:#0F1B3D">${esc(d[f])}</td></tr>`).join('');
