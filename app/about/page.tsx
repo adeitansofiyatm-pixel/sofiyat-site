@@ -33,7 +33,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow>About</Eyebrow>
             <h1>Hi, I am Sofiyat<span className="dot">.</span></h1>
-            <p className="lead">I help small and medium businesses stop running on memory and manual work. For the last four years I have built the operations behind clinics, coaches, real estate teams, agencies, finance companies and service businesses: the CRM, the follow-up, the onboarding and the reporting.</p>
+            <p className="lead">I turn scattered tools and manual steps into one automated system for startups and growing businesses, from first lead to final payment. For the last four years I have built the operations behind clinics, coaches, real estate teams, agencies, finance companies and service businesses: the CRM, the follow-up, the onboarding, the invoicing and the reporting.</p>
             <p className="lead">My path here was not a straight line, and that is my advantage. I trained as a microbiologist, worked in hospitals and labs, taught and managed school projects, then led sales teams before I found automation. I build systems the way I used to teach: step by step, documented, and easy for your team to own.</p>
             <div className="hero-ctas">
               <ButtonLink href="/contact" size="lg" iconRight="chevron-right">Work with me</ButtonLink>

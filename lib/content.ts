@@ -26,10 +26,8 @@ export const proof = [
 ];
 
 export const pains = [
-  { icon: 'clock', t: 'Leads wait too long', d: 'Enquiries sit in an inbox while you are with a client, and the hottest ones go cold first.' },
-  { icon: 'unplug', t: 'Your tools do not talk', d: 'The CRM, calendar, spreadsheets and invoices all hold a different version of the truth.' },
-  { icon: 'copy', t: 'Onboarding by hand', d: 'Every new client means the same folders, emails and Slack messages, typed again.' },
-  { icon: 'eye-off', t: 'No clear view of the work', d: 'Nobody can see who owns what, what is stuck, or what is due this week.' },
+  { icon: 'unplug', t: 'Scattered tools and manual handoffs', d: 'Your CRM, forms, calendar, spreadsheets and invoices each hold a different version of the truth, so your team copies data between them by hand.', symptoms: ['The same details typed into three different tools', 'Handoffs that depend on someone remembering', 'Hours lost every week to copy and paste'] },
+  { icon: 'workflow', t: 'Gaps in the client journey', d: 'Somewhere between the first enquiry and the final payment, things slip through: slow replies, missed follow-ups, onboarding by hand and invoices chased late.', symptoms: ['Leads waiting hours for a reply, then going cold', 'New clients set up by hand, one step at a time', 'Invoices and payments chased manually'] },
 ];
 
 export const services = [
@@ -132,6 +130,18 @@ export type CaseGroup = (typeof caseGroups)[number];
 
 export const cases: Case[] = [
   {
+    id: 'grant',
+    tag: 'GoHighLevel + AI',
+    client: 'Intelicore, grant-funding startup (Canada)',
+    t: 'Applicant to member, on one platform',
+    problem: 'The team needed one system to qualify applicants, match them to grants and deliver three service tiers.',
+    built: ['Website, 3-tier membership and online courses in GoHighLevel', '52-field intake form and 12-stage pipeline', 'Lead routing by source, with contracts sent automatically', 'Automated invoicing, paid through Stripe', 'AI grant matching and document screening with n8n and the Anthropic API'],
+    result: 'Every applicant moves from first visit to paid member on one platform, from first lead to final payment. Rehired 3 times over an 806-hour build, with three 5-star reviews.',
+    tone: 'default',
+    group: 'AI agents',
+    tools: ['GoHighLevel', 'n8n', 'Anthropic API'],
+  },
+  {
     id: 'ghl-routing',
     tag: 'GoHighLevel workflow',
     client: 'Lead follow-up by source',
@@ -154,18 +164,6 @@ export const cases: Case[] = [
     tone: 'sky',
     group: 'Operations & onboarding',
     tools: ['Airtable'],
-  },
-  {
-    id: 'grant',
-    tag: 'GoHighLevel + AI',
-    client: 'IntelicoreAI, grant-funding startup (Canada)',
-    t: 'Applicant to member, on one platform',
-    problem: 'The team needed one system to qualify applicants, match them to grants and deliver three service tiers.',
-    built: ['Website, 3-tier membership and online courses in GoHighLevel', '52-field intake form and 12-stage pipeline', 'Lead routing by source, contracts and invoices sent automatically', 'AI grant matching and document screening with n8n and the Anthropic API'],
-    result: 'Every applicant moves from first visit to active client on one platform. Built over 806 hours across several rehired phases.',
-    tone: 'default',
-    group: 'AI agents',
-    tools: ['GoHighLevel', 'n8n', 'Anthropic API'],
   },
   {
     id: 'n8n-blog',

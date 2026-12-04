@@ -5,7 +5,7 @@ import { CtaBand, Process } from '@/components/sections';
 
 export const metadata: Metadata = {
   title: 'Services',
-  description: 'Operations audits, CRM setup, lead follow-up, client onboarding, AI agents, project management, lead generation and finance automation for small and medium businesses.',
+  description: 'Business automation services for startups and growing businesses: CRM setup, lead follow-up, client onboarding, AI agents, project management and invoicing, connected into one system from first lead to final payment.',
 };
 
 export default function ServicesPage() {
@@ -15,7 +15,7 @@ export default function ServicesPage() {
         <div className="wrap page-hero-grid">
           <div>
             <Eyebrow>Services</Eyebrow>
-            <h1>Systems that run your business <span className="soft">while you run the work.</span></h1>
+            <h1>From first lead to final payment, <span className="soft">in one automated system.</span></h1>
             <p className="lead">Every service starts with how your business really works today. I fix the slow parts first, connect the tools you already use, and hand everything over with SOPs and video walkthroughs.</p>
             <div className="hero-ctas">
               <ButtonLink href="/contact" size="lg" iconRight="chevron-right">Book a free audit</ButtonLink>

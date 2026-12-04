@@ -403,3 +403,18 @@ img.cs-img { height: auto; max-height: 640px; object-fit: cover; object-position
 .case-filter button.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
 .case-filter button.active span { background: var(--coral-500); color: var(--navy-900); }
 @media (max-width: 760px) { .case-filter { gap: 6px; } .case-filter button { padding: 8px 12px; font-size: 13px; } }
+
+/* Positioning (Dec 2026) */
+.hero-kicker { font: var(--text-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--coral-500); margin-bottom: 12px; }
+.lead-proof-wrap { margin-top: 20px; }
+.lead-proof { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; background: var(--surface-card); border: 1px solid var(--border-subtle); border-left: 4px solid var(--coral-500); border-radius: var(--radius-lg); padding: 22px 28px; }
+.lead-proof-stars { color: var(--coral-500); font-size: 20px; letter-spacing: 2px; white-space: nowrap; }
+.lead-proof-text { font: var(--text-body); color: var(--ink-700); margin: 0; }
+.lead-proof-text b { color: var(--text-strong); }
+.lead-proof-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.pain-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.pain-num { color: var(--coral-500); }
+.pain-list { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 6px; font: var(--text-small); color: var(--ink-700); }
+.industry-label { font: var(--text-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); margin-top: 24px; }
+@media (max-width: 1024px) { .lead-proof { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 760px) { .pain-grid-2 { grid-template-columns: 1fr; } .lead-proof { padding: 20px; } }
