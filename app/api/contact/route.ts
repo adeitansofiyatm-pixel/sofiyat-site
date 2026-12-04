@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || !d.message) {
     return NextResponse.json({ ok: false, error: 'Missing name, email or message' }, { status: 400 });
   }
-  if (!process.env.RESEND_API_KEY) return NextResponse.json({ ok: false, skipped: 'RESEND_API_KEY not set' }, { status: 503 });
+  if (!process.env.RESEND_API_KEY) return NextResponse.json({ ok: false, skipped: 'RESEND_API_KEY not set', from: FROM.replace(/^.*</, '<') }, { status: 503 });
 
   const rows = FIELDS.filter((f) => d[f] && f !== 'message')
     .map((f) => `<tr><td style="padding:6px 12px 6px 0;color:#6B7280;text-transform:capitalize">${f}</td><td style="padding:6px 0;color:#0F1B3D">${esc(d[f])}</td></tr>`).join('');
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
     await send({ from: FROM, to: [NOTIFY], reply_to: d.email, subject: `New enquiry: ${d.name}${d.need ? `, ${d.need}` : ''}`, html: alertHtml });
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ ok: false, error: 'Email failed' }, { status: 502 });
+    return NextResponse.json({ ok: false, error: 'Email failed', detail: String(err).slice(0, 400), from: FROM.replace(/^.*</, '<') }, { status: 502 });
   }
 
   let leadReply = 'skipped until RESEND_FROM uses your verified domain';
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
           <p>Speak soon,<br><strong style="color:#0F1B3D">Sofiyat Adeitan</strong><br><span style="color:#6B7280">Business Operations &amp; Automation Specialist</span></p></div>`,
       });
       leadReply = 'sent';
-    } catch (err) { console.error(err); leadReply = 'failed'; }
+    } catch (err) { console.error(err); leadReply = `failed: ${String(err).slice(0, 300)}`; }
   }
-  return NextResponse.json({ ok: true, leadReply });
+  return NextResponse.json({ ok: true, leadReply, from: FROM.replace(/^.*</, '<') });
 }
