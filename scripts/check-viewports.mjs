@@ -9,8 +9,8 @@ const BASE = `http://localhost:${PORT}`;
 const pages = ['/', '/services/', '/case-studies/', '/case-studies/n8n-blog/', '/about/', '/contact/'];
 const sizes = { phone: { width: 390, height: 844 }, tablet: { width: 820, height: 1180 }, desktop: { width: 1440, height: 900 } };
 
-const server = spawn('npx', ['serve', 'out', '-l', String(PORT), '--no-clipboard'], { stdio: 'ignore' });
-await new Promise((r) => setTimeout(r, 2500));
+const server = spawn('npx', ['next', 'start', '-p', String(PORT)], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 4000));
 fs.mkdirSync('screenshots', { recursive: true });
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let problems = 0;

@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export: works on Vercel and any static host. The contact form posts straight to the Make webhook.
-  output: 'export',
+  // Runs on Vercel as a normal Next.js app: pages are still pre-built, plus /api/contact sends emails with Resend.
   images: { unoptimized: true },
   trailingSlash: true,
 };

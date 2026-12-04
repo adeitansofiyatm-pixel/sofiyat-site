@@ -56,3 +56,10 @@ Logos come from the `simple-icons` package. Tools it does not include (GoHighLev
 - `scripts/`: Pexels download and the Playwright viewport check
 
 House rule: no em-dashes in copy.
+
+## Email alerts with Resend
+
+The contact form also calls `/api/contact`, which emails you each lead through Resend.
+In Vercel > Settings > Environment Variables add `RESEND_API_KEY` (and optionally `NOTIFY_EMAIL`), then redeploy.
+Until you verify a domain in Resend, alerts can only go to the email your Resend account uses.
+After verifying, add `RESEND_FROM` (e.g. `Sofiyat <hello@yourdomain.com>`) to also send each lead a thank-you email.

@@ -32,12 +32,16 @@ export default function ContactForm({ source }: { source: string }) {
 
     setStatus('sending');
     try {
-      if (!WEBHOOK) throw new Error('NEXT_PUBLIC_FORM_WEBHOOK_URL is not set');
-      // Sent as a plain form post. GoHighLevel inbound webhooks read it as named fields.
-      const body = new URLSearchParams({ ...data, source, page: window.location.href, submitted_at: new Date().toISOString() });
+      // 1) GoHighLevel webhook (creates the contact). 2) Resend email alert via /api/contact. Either one succeeding counts as sent.
+      const meta = { source, page: window.location.href, submitted_at: new Date().toISOString() };
+      const body = new URLSearchParams({ ...data, ...meta });
       body.delete('company_website');
-      const res = await fetch(WEBHOOK, { method: 'POST', body });
-      if (!res.ok) throw new Error(`Webhook replied ${res.status}`);
+      const [ghl, mail] = await Promise.allSettled([
+        WEBHOOK ? fetch(WEBHOOK, { method: 'POST', body }) : Promise.reject(new Error('No webhook')),
+        fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, ...meta }) }),
+      ]);
+      const ok = (r: PromiseSettledResult<Response>) => r.status === 'fulfilled' && r.value.ok;
+      if (!ok(ghl) && !ok(mail)) throw new Error('Both GoHighLevel and email delivery failed');
       form.reset();
       setStatus('sent');
     } catch (err) {
