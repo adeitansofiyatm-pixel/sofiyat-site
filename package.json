@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/fetch-pexels.mjs && next build",
-    "start": "npx serve out",
+    "start": "next start",
     "images": "node scripts/fetch-pexels.mjs",
     "check": "node scripts/check-viewports.mjs"
   },
