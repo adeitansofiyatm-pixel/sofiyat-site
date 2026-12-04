@@ -1,12 +1,25 @@
 import Link from 'next/link';
-import { cases, reviews, steps, services, type Case } from '@/lib/content';
+import { cases, reviews, steps, services, site, type Case } from '@/lib/content';
+import manifest from '@/lib/images.json';
 import { Badge, ButtonLink, Eyebrow, Icon, Photo, Quote } from './ui';
 import ContactForm from './ContactForm';
+
+const GROUP_ICON: Record<string, string> = { 'Lead generation & follow-up': 'zap', 'AI agents': 'bot', 'Operations & onboarding': 'workflow', 'Project management & SOPs': 'kanban' };
+
+export function CaseVisual({ c, className = '' }: { c: Case; className?: string }) {
+  if ((manifest as Record<string, unknown>)[`case-${c.id}`]) return <Photo id={`case-${c.id}`} label="Project screenshot" className={className} />;
+  return (
+    <div className={`case-cover cover-${c.tone} ${className}`} role="img" aria-label={`${c.tag}: ${c.t}`}>
+      <span className="cover-icon"><Icon name={GROUP_ICON[c.group ?? ''] ?? 'workflow'} size={28} /></span>
+      {c.tools && <span className="cover-tools">{c.tools.map((t) => <span key={t}>{t}</span>)}</span>}
+    </div>
+  );
+}
 
 export function CaseCard({ c }: { c: Case }) {
   return (
     <article className={`case case-${c.tone}`}>
-      <Photo id={`case-${c.id}`} label="Project screenshot" className="case-img" />
+      <CaseVisual c={c} className="case-img" />
       <div className="case-body">
         <Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>
         <h3><Link href={`/case-studies/${c.id}/`} className="case-link">{c.t}</Link></h3>
@@ -14,6 +27,7 @@ export function CaseCard({ c }: { c: Case }) {
         <p className="case-problem">{c.problem}</p>
         <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
         <p className="case-result"><b>Result:</b> {c.result}</p>
+        {c.video && <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="case-video"><Icon name="play" size={14} />Watch the demo</a>}
         <Link href={`/case-studies/${c.id}/`} className="case-more" aria-hidden="true" tabIndex={-1}>Read the case study<Icon name="arrow-right" size={16} /></Link>
       </div>
     </article>

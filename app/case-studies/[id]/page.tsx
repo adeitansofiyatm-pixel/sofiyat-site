@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cases } from '@/lib/content';
-import { Badge, ButtonLink, Eyebrow, Icon, Photo } from '@/components/ui';
-import { CaseCard, CtaBand } from '@/components/sections';
+import { Badge, ButtonLink, Eyebrow, Icon } from '@/components/ui';
+import { CaseCard, CaseVisual, CtaBand } from '@/components/sections';
+import { site } from '@/lib/content';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,7 +32,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
           <h1>{c.t}<span className="dot">.</span></h1>
         </div>
         <div className="wrap">
-          <Photo id={`case-${c.id}`} label="Project screenshot" className="cs-img" />
+          <CaseVisual c={c} className="cs-img" />
         </div>
       </section>
 
@@ -58,6 +59,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
               <dt>Type of work</dt><dd>{c.tag}</dd>
               {c.tools && <><dt>Tools</dt><dd><div className="tool-tags">{c.tools.map((t) => <span key={t} className="tag">{t}</span>)}</div></dd></>}
             </dl>
+            {c.video && <a className="btn btn-secondary btn-lg btn-full cs-demo" href={site.youtube} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} />Watch the demo</a>}
             <ButtonLink href="/contact" size="lg" iconRight="chevron-right" className="btn-full">Get a system like this</ButtonLink>
           </aside>
         </div>

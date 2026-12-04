@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { cases } from '@/lib/content';
 import { ButtonLink, Eyebrow } from '@/components/ui';
-import { CaseCard, CtaBand } from '@/components/sections';
+import { CtaBand } from '@/components/sections';
+import CaseFilter from '@/components/CaseFilter';
 
 export const metadata: Metadata = {
   title: 'Case Studies',
-  description: 'Real automation and operations systems built in GoHighLevel, n8n, Airtable, Monday.com and AI, with the problem, the build and the result.',
+  description: 'Automation, AI and operations case studies built in GoHighLevel, n8n, Zapier, Airtable, Monday.com and Trello, with the problem, the build and the result.',
 };
 
 export default function CaseStudiesPage() {
@@ -23,7 +23,7 @@ export default function CaseStudiesPage() {
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="cases cases-page">{cases.map((c) => <CaseCard key={c.id} c={c} />)}</div>
+          <CaseFilter />
         </div>
       </section>
       <CtaBand title="Want a system like these?" text="Tell me where work gets stuck and I will show you what to automate first." />
