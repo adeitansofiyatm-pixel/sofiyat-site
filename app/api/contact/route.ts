@@ -1,6 +1,6 @@
 // Sends contact form emails through Resend. The key lives only in Vercel (RESEND_API_KEY), never in the browser or GitHub.
 //   RESEND_API_KEY  required. Your Resend API key (starts with re_).
-//   NOTIFY_EMAIL    optional. Where lead alerts go. Defaults to your Gmail.
+//   NOTIFY_EMAIL    optional. Where lead alerts go. Defaults to sofiyat@sofiyatadeitan.com.
 //   RESEND_FROM     optional. Sender, e.g. "Sofiyat <hello@yourdomain.com>". Until you verify a domain in Resend,
 //                   leave it unset: the test sender can only email your own Resend account address,
 //                   so the thank-you email to the lead is skipped until RESEND_FROM uses your verified domain.
@@ -8,7 +8,7 @@ import { NextResponse } from 'next/server';
 
 // RESEN_API_KEY is accepted too (the Vercel variable was saved with that spelling).
 const API_KEY = process.env.RESEND_API_KEY || process.env.RESEN_API_KEY;
-const NOTIFY = process.env.NOTIFY_EMAIL || 'adeitanmotunrayos@gmail.com';
+const NOTIFY = process.env.NOTIFY_EMAIL || 'sofiyat@sofiyatadeitan.com';
 const FROM = process.env.RESEND_FROM || 'Sofiyat Website <onboarding@resend.dev>';
 const FIELDS = ['name', 'email', 'company', 'industry', 'need', 'budget', 'tools', 'message', 'source', 'page'] as const;
 

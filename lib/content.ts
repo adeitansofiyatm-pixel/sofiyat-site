@@ -3,7 +3,7 @@ export const site = {
   url: 'https://www.sofiyatadeitan.com',
   fullName: 'Sofiyat Adeitan',
   role: 'Business Operations & Automation Specialist',
-  email: 'adeitanmotunrayos@gmail.com',
+  email: 'sofiyat@sofiyatadeitan.com',
   linkedin: 'https://linkedin.com/in/sofiyat-adeitan',
   upwork: 'https://www.upwork.com/freelancers/~01c2b0c1054933c629',
   youtube: 'https://youtube.com/playlist?list=PLSP-9s5ajIug',

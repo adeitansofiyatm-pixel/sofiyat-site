@@ -86,7 +86,7 @@ export default function ContactForm({ source }: { source: string }) {
       </div>
       {status === 'error' && (
         <p className="form-alert field-wide" role="alert">
-          Something went wrong sending your message. Please try again, or email me at <a href="mailto:adeitanmotunrayos@gmail.com">adeitanmotunrayos@gmail.com</a>.
+          Something went wrong sending your message. Please try again, or email me at <a href="mailto:sofiyat@sofiyatadeitan.com">sofiyat@sofiyatadeitan.com</a>.
         </p>
       )}
     </form>
