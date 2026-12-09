@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { faqs, industries, services } from '@/lib/content';
 import { ButtonLink, Eyebrow, Icon, Photo } from '@/components/ui';
 import { CtaBand, Process } from '@/components/sections';
+import { faqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className="page-hero">
         <div className="wrap page-hero-grid">
           <div>

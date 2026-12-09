@@ -5,6 +5,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { site } from '@/lib/content';
+import { siteSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,11 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="light">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org', '@type': 'Person', name: site.fullName, url: site.url, jobTitle: site.role,
-          email: `mailto:${site.email}`, image: `${site.url}/images/sofiyat-portrait.jpg`, sameAs: [site.linkedin, site.upwork, site.youtube],
-          knowsAbout: ['GoHighLevel', 'Business automation', 'CRM', 'n8n', 'Zapier', 'Make', 'Airtable', 'Monday.com', 'AI agents'],
-        }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
         <a href="#main" className="skip">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

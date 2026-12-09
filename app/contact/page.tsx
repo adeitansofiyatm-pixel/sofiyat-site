@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const next = [
   ['You send the form', 'Tell me your tools, your process and what is slowing you down.'],
-  ['I reply within 24 hours', 'With where I would start and a time for a short call.'],
+  ['I reply within 24 hours', 'With where I would start and a call time that suits you. I am based in Nigeria (UTC+1), and my hours overlap US, UK and Australian mornings.'],
   ['We map your process', 'A 30-minute call to see how work moves today.'],
   ['You get a clear plan', 'The fixes that matter most, with scope and price, before any build.'],
 ];

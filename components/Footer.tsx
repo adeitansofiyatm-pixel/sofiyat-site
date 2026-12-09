@@ -17,6 +17,7 @@ export default function Footer() {
         <div>
           <div className="footer-h">Get in touch</div>
           <ul className="footer-list">
+            <li><span className="footer-loc"><Icon name="map-pin" size={15} />Based in Nigeria (UTC+1)</span></li>
             <li><a href={`mailto:${site.email}`}><Icon name="mail" size={15} />{site.email}</a></li>
             <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={15} />LinkedIn</a></li>
             <li><a href={site.upwork} target="_blank" rel="noopener noreferrer"><Icon name="briefcase" size={15} />Upwork profile</a></li>
