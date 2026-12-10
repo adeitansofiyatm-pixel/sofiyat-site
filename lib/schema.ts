@@ -3,6 +3,7 @@ import { cases, faqs, services, site } from './content';
 const person = `${site.url}/#person`;
 
 export const himalayas = 'https://himalayas.app/@sofiyatadeitan';
+export const fiverr = 'https://www.fiverr.com/sofiyatautomate';
 
 export const siteSchema = {
   '@context': 'https://schema.org',
@@ -25,7 +26,7 @@ export const siteSchema = {
         { '@type': 'EducationalOccupationalCredential', name: 'Airtable No-Code AI App Builder Certification' },
       ],
       knowsAbout: ['GoHighLevel', 'n8n', 'Make', 'Zapier', 'Airtable', 'Monday.com', 'CRM', 'AI agents', 'Business automation', 'Stripe invoicing', 'SOPs'],
-      sameAs: [site.linkedin, site.upwork, himalayas, site.youtube],
+      sameAs: [site.linkedin, site.upwork, himalayas, fiverr, site.youtube],
     },
     {
       '@type': 'ProfessionalService',
@@ -87,6 +88,7 @@ export function llmsText() {
     `- LinkedIn: ${site.linkedin}`,
     `- Upwork: ${site.upwork}`,
     `- Himalayas: ${himalayas}`,
+    `- Fiverr: ${fiverr}`,
     `- Video walkthroughs: ${site.youtube}`,
     '',
   ];
