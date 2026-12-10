@@ -22,7 +22,8 @@ export function CaseCard({ c }: { c: Case }) {
       <CaseVisual c={c} className="case-img" />
       <div className="case-body">
         <Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>
-        <h3><Link href={`/case-studies/${c.id}/`} className="case-link">{c.t}</Link></h3>
+        <h3><Link href={`/case-studies/${c.id}/`} className="case-link">{c.title}</Link></h3>
+        <p className="case-sub">{c.t}</p>
         <p className="case-client">{c.client}</p>
         <p className="case-problem">{c.problem}</p>
         <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>

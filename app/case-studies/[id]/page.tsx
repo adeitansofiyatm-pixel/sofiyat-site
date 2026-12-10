@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const c = cases.find((x) => x.id === id);
-  return c ? { title: `${c.t} | Case study`, description: `${c.problem} ${c.result}` } : {};
+  return c ? { title: c.title, description: `${c.t}. ${c.problem} ${c.result}`, openGraph: { title: c.title } } : {};
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ id: string }> }) {
@@ -29,7 +29,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
         <div className="wrap cs-hero">
           <Link href="/case-studies/" className="cs-back"><Icon name="chevron-right" size={14} style={{ transform: 'rotate(180deg)' }} />All case studies</Link>
           <div className="cs-meta"><Badge tone="brand">{c.tag}</Badge><span>{c.client}</span></div>
-          <h1>{c.t}<span className="dot">.</span></h1>
+          <h1 className="cs-title">{c.title}</h1>
+          <p className="cs-sub">{c.t}.</p>
         </div>
         <div className="wrap">
           <CaseVisual c={c} className="cs-img" />

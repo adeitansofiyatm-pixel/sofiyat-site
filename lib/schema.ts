@@ -82,7 +82,7 @@ export function llmsText() {
     ...services.map((s) => `- [${s.t.replace(/&/g, 'and')}](${site.url}/services/#${s.slug}): ${s.short}`),
     '',
     '## Case studies',
-    ...cases.map((c) => `- [${c.client}: ${c.t}](${site.url}/case-studies/${c.id}/)${c.tools?.length ? ` (${c.tools.join(', ')})` : ''}`),
+    ...cases.map((c) => `- [${c.title}](${site.url}/case-studies/${c.id}/)${c.tools?.length ? ` (${c.tools.join(', ')})` : ''}`),
     '',
     '## Profiles',
     `- LinkedIn: ${site.linkedin}`,

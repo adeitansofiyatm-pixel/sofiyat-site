@@ -123,7 +123,7 @@ export const industries = [
   { key: 'finance', t: 'Finance & lending', d: 'Onboarding, loan stages, payment reminders and missing-document chasers in one workspace.' },
 ];
 
-export type Case = { id: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean };
+export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean };
 
 export const caseGroups = ['Lead generation & follow-up', 'AI agents', 'Operations & onboarding', 'Project management & SOPs'] as const;
 export type CaseGroup = (typeof caseGroups)[number];
@@ -131,6 +131,7 @@ export type CaseGroup = (typeof caseGroups)[number];
 export const cases: Case[] = [
   {
     id: 'grant',
+    title: 'Grant-Funding Startup | GoHighLevel CRM & AI | Applicant to Member',
     tag: 'GoHighLevel + AI',
     client: 'Intelicore, grant-funding startup (Canada)',
     t: 'Applicant to member, on one platform',
@@ -142,7 +143,75 @@ export const cases: Case[] = [
     tools: ['GoHighLevel', 'n8n', 'Anthropic API'],
   },
   {
+    id: 'intelicore-lead-routing',
+    title: 'Grant-Funding Startup | GoHighLevel Lead Routing | Lead to Contract',
+    tag: 'GoHighLevel workflow',
+    client: 'Intelicore, grant-funding startup (Canada)',
+    t: 'Every lead routed, followed up and contracted',
+    problem: 'Leads came in from Bark, Google Ads and SEO, but every lead was handled the same way.',
+    built: ['Opportunity created, owner assigned and team alerted instantly', 'Follow-up that changes by lead source', 'Routing after the sales call, qualified or disqualified', 'Contracts and invoices sent automatically'],
+    result: 'Every lead gets an owner and the right follow-up, and qualified leads move to a signed contract without manual steps.',
+    tone: 'default',
+    group: 'Lead generation & follow-up',
+    tools: ['GoHighLevel', 'Workflows', 'Stripe'],
+  },
+  {
+    id: 'intelicore-courses',
+    title: 'Grant-Funding Startup | GoHighLevel Online Courses | Sign-Up to Access in Seconds',
+    tag: 'GoHighLevel + n8n',
+    client: 'Intelicore, grant-funding startup (Canada)',
+    t: 'Sign-ups, course access and sales alerts on autopilot',
+    problem: 'Sign-ups, follow-ups and course access were all handled by hand.',
+    built: ['Website with a pricing page', 'Online courses with free and paid access', 'Welcome email and group access sent automatically', 'Pipeline opportunity created and sales call alert sent', 'Email templates, a delivery dashboard and grant eligibility screening in n8n'],
+    result: 'Seconds after someone signs up, they have a welcome email and course access, and the sales team has been alerted.',
+    tone: 'tint',
+    group: 'Operations & onboarding',
+    tools: ['GoHighLevel', 'n8n', 'Email'],
+    video: true,
+  },
+  {
+    id: 'intelicore-task-tracker',
+    title: 'Startup Team | GoHighLevel Task Tracker | No Stuck Work',
+    tag: 'Project management',
+    client: 'Intelicore, grant-funding startup (Canada)',
+    t: 'One place to see who is working on what',
+    problem: 'The team had no single place to see who was working on what, and blocked work was missed.',
+    built: ['Task Tracker pipeline inside their existing GoHighLevel account', '6 stages from New to Complete, plus Stuck and Ready for Review', 'An owner, due date and sub-tasks on every task', 'A recorded training video so the team could run it on their own'],
+    result: 'Stuck work is visible the moment it stalls, with no extra app to pay for or learn.',
+    tone: 'default',
+    group: 'Project management & SOPs',
+    tools: ['GoHighLevel'],
+  },
+  {
+    id: 'ai-invoices',
+    title: 'Small Business | AI Invoice Automation | Duplicates Caught',
+    tag: 'AI + Airtable',
+    client: 'Small business (sample build)',
+    t: 'Invoices read, sorted and checked by AI',
+    problem: 'Invoices were typed into a spreadsheet by hand, and errors still slipped through.',
+    built: ['AI reads a folder of PDF invoices', 'Each invoice sorted into revenue or expense and categorised', 'Files renamed and filed by month, originals never changed', 'Everything logged to Airtable with a profit dashboard'],
+    result: 'In a test run on 41 sample invoices, it flagged 3 possible duplicate bills, 5 unusually large charges and 2 unclear reads, for 37 cents in processing cost.',
+    tone: 'sky',
+    group: 'AI agents',
+    tools: ['Claude Code', 'Airtable', 'AI'],
+  },
+  {
+    id: 'brainard',
+    title: 'Hiring Teams | Async Video Interview Web App | Hire Without Scheduling Calls',
+    tag: 'Custom web app',
+    client: 'Brainard (sample app)',
+    t: 'Interviews without a single scheduling call',
+    problem: 'Scheduling first-round interview calls slows hiring down for small teams.',
+    built: ['Employer creates a job with up to five questions', 'Candidates record video answers in the browser, no account needed', 'Employer approves, shortlists or rejects from a pipeline board', 'Free and Pro plans with Stripe checkout'],
+    result: 'Employers review every candidate on their own time, and hiring moves faster. Demo uses test accounts only.',
+    tone: 'default',
+    group: 'Operations & onboarding',
+    tools: ['Claude Code', 'Supabase', 'Stripe', 'Vercel'],
+    video: true,
+  },
+  {
     id: 'ghl-routing',
+    title: 'Service Business | GoHighLevel Lead Follow-Up by Source | The Right Message for Every Lead',
     tag: 'GoHighLevel workflow',
     client: 'Lead follow-up by source',
     t: 'Every lead gets the follow-up that fits',
@@ -155,6 +224,7 @@ export const cases: Case[] = [
   },
   {
     id: 'airtable-inventory',
+    title: 'Retail Business | Airtable Inventory & Sales | One Base for Stock and Sales',
     tag: 'Airtable',
     client: 'Inventory & sales management',
     t: 'Stock, suppliers and sales in one base',
@@ -167,6 +237,7 @@ export const cases: Case[] = [
   },
   {
     id: 'n8n-blog',
+    title: 'Content Team | n8n AI Blog System | Topic to Published Post',
     tag: 'n8n + AI',
     client: 'Automated blog system',
     t: 'From topic to published blog post',
@@ -179,6 +250,7 @@ export const cases: Case[] = [
   },
   {
     id: 'onboarding',
+    title: 'Startup | Zapier Client Onboarding | Zero Manual Steps',
     tag: 'Client onboarding',
     client: 'Marketing startup',
     t: 'Six manual steps became one form',
@@ -191,6 +263,7 @@ export const cases: Case[] = [
   },
   {
     id: 'chatbot',
+    title: 'GoHighLevel Website + AI Chatbot That Books Calls Without a Form',
     tag: 'AI chatbot',
     client: 'FlowLogicAI, automation agency (Canada)',
     t: 'A website that books calls without a form',
@@ -203,6 +276,7 @@ export const cases: Case[] = [
   },
   {
     id: 'fintech',
+    title: 'Fintech Lender | Monday Loan Operations | Enquiry to Repayment',
     tag: 'Monday.com',
     client: 'Fintech lender',
     t: 'Enquiry to repayment in one workspace',
@@ -215,6 +289,7 @@ export const cases: Case[] = [
   },
   {
     id: 'clinic',
+    title: 'Clinics & Wellness | GoHighLevel Missed-Call Text-Back & No-Show Reducer | More Booked Visits',
     tag: 'Healthcare',
     client: 'Clinics & wellness practices',
     t: 'Missed-call text-back and no-show reducer',
@@ -223,9 +298,11 @@ export const cases: Case[] = [
     result: 'More calls turn into bookings and fewer appointments are missed. Messages carry no medical details.',
     tone: 'default',
     group: 'Lead generation & follow-up',
+    tools: ['GoHighLevel', 'SMS', 'Email', 'Calendar'],
   },
   {
     id: 'design-firm',
+    title: 'Design Firm & Multi-Team | Monday Workspace | All Work in One Place',
     tag: 'Project operations',
     client: 'Boutique design firm',
     t: '16 live projects out of spreadsheets',
@@ -237,6 +314,7 @@ export const cases: Case[] = [
   },
   {
     id: 'lead-priority',
+    title: 'Sales Team | n8n AI Lead Scoring | Best Leads First',
     tag: 'n8n',
     client: 'Lead capture for a service business',
     t: 'High-value leads answered first',
@@ -250,6 +328,7 @@ export const cases: Case[] = [
   },
   {
     id: 'telegram-agent',
+    title: 'Small Business Owner | n8n AI Assistant on Telegram | Admin on Autopilot',
     tag: 'n8n + AI',
     client: 'Small business owner',
     t: 'An AI operations assistant on Telegram',
@@ -263,6 +342,7 @@ export const cases: Case[] = [
   },
   {
     id: 'rag-support',
+    title: 'Customer Support | n8n AI Support Agent | Knows When to Ask for Help',
     tag: 'n8n + AI',
     client: 'Customer support',
     t: '24/7 answers, with a person when it matters',
@@ -275,6 +355,7 @@ export const cases: Case[] = [
   },
   {
     id: 'ai-leadgen',
+    title: 'Marketing Team | n8n + Apollo Lead Generation | Fresh Leads Every Week',
     tag: 'n8n + AI',
     client: 'Marketing team',
     t: 'A fresh lead list every week, no searching',
@@ -288,6 +369,7 @@ export const cases: Case[] = [
   },
   {
     id: 'stock-updates',
+    title: 'Stock Analyst | n8n Telegram Updates | Updates That Send Themselves',
     tag: 'n8n + Telegram',
     client: 'Stock analyst',
     t: 'Client updates that send themselves',
@@ -300,6 +382,7 @@ export const cases: Case[] = [
   },
   {
     id: 'zap-lead-paths',
+    title: 'Sales Team | Zapier Lead Routing | No Lead Slips Through',
     tag: 'Zapier',
     client: 'Sales team',
     t: 'No lead slips through the cracks',
@@ -312,6 +395,7 @@ export const cases: Case[] = [
   },
   {
     id: 'sheets-slack',
+    title: 'Sales Team | Zapier Lead Alerts to Slack | New Leads in Seconds',
     tag: 'Zapier',
     client: 'Sales team',
     t: 'New leads in Slack the moment they arrive',
@@ -324,6 +408,7 @@ export const cases: Case[] = [
   },
   {
     id: 'influencer-scraper',
+    title: 'Marketing Team | Zapier Influencer Scraper | No Copying by Hand',
     tag: 'Zapier',
     client: 'Marketing demo',
     t: 'Influencer stats without copying by hand',
@@ -337,6 +422,7 @@ export const cases: Case[] = [
   },
   {
     id: 'quickbooks-monday',
+    title: 'Finance Team | QuickBooks to Monday.com | Invoices and Projects in One View',
     tag: 'Zapier',
     client: 'Finance and projects',
     t: 'Invoices and projects in one view',
@@ -349,6 +435,7 @@ export const cases: Case[] = [
   },
   {
     id: 'content-curation',
+    title: 'Researcher | Zapier Content Curation | Research Sorted Automatically',
     tag: 'Zapier',
     client: 'Researcher and writer',
     t: 'Research saved and sorted automatically',
@@ -362,6 +449,7 @@ export const cases: Case[] = [
   },
   {
     id: 'airtable-clients',
+    title: 'Service Company | Airtable Client Management | Automated Reports',
     tag: 'Airtable',
     client: 'Service company',
     t: 'Clients, projects and staff in one system',
@@ -375,6 +463,7 @@ export const cases: Case[] = [
   },
   {
     id: 'airtable-events',
+    title: 'Event Planner | Airtable Event Management | Every Reminder on Time',
     tag: 'Airtable',
     client: 'Event planner',
     t: 'Every event detail tracked, every reminder on time',
@@ -387,6 +476,7 @@ export const cases: Case[] = [
   },
   {
     id: 'airtable-nonprofit',
+    title: 'Nonprofit | Airtable Volunteer & Donor System | All in One Place',
     tag: 'Airtable',
     client: 'Nonprofit organisation',
     t: 'Tasks, volunteers and donations in one place',
@@ -399,6 +489,7 @@ export const cases: Case[] = [
   },
   {
     id: 'monday-orders',
+    title: 'Baby Products Company | Monday Order Fulfilment | Orders Organised',
     tag: 'Monday.com',
     client: 'Baby products company',
     t: 'Order fulfilment, organised',
@@ -411,6 +502,7 @@ export const cases: Case[] = [
   },
   {
     id: 'youth-summit',
+    title: 'Youth Summit | Monday Event Project Plan | Planned End to End',
     tag: 'Project management',
     client: 'Brainard Integrated',
     t: 'Planning a youth career summit, end to end',
@@ -423,6 +515,7 @@ export const cases: Case[] = [
   },
   {
     id: 'trello-recruitment',
+    title: 'Tech Company | Trello Recruitment Pipeline | Faster Hiring',
     tag: 'Trello',
     client: 'Tech company',
     t: 'Faster hiring with a clear pipeline',
@@ -435,6 +528,7 @@ export const cases: Case[] = [
   },
   {
     id: 'sops',
+    title: 'Library, Lab & Studio | SOP Writing | Procedures Teams Follow',
     tag: 'SOPs',
     client: 'Library, laboratory and studio',
     t: 'Standard operating procedures teams actually follow',
