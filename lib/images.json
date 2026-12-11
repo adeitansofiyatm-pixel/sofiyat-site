@@ -58,39 +58,9 @@
     "url": "https://www.pexels.com/photo/8292840/",
     "pexelsId": 8292840
   },
-  "case-grant": {
-    "src": "https://images.pexels.com/photos/7550304/pexels-photo-7550304.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Startup team working together on laptops",
-    "url": "https://www.pexels.com/photo/7550304/",
-    "pexelsId": 7550304
-  },
-  "case-onboarding": {
-    "src": "https://images.pexels.com/photos/7413983/pexels-photo-7413983.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "New client welcomed with a handshake in a modern office",
-    "url": "https://www.pexels.com/photo/7413983/",
-    "pexelsId": 7413983
-  },
   "case-chatbot": {
-    "src": "/images/work/flowlogicai-website.jpg",
-    "alt": "FlowLogicAI website home page built in GoHighLevel, with a Book a free call button"
-  },
-  "case-fintech": {
-    "src": "https://images.pexels.com/photos/7876739/pexels-photo-7876739.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Finance team collaborating in a bright office",
-    "url": "https://www.pexels.com/photo/7876739/",
-    "pexelsId": 7876739
-  },
-  "case-clinic": {
-    "src": "https://images.pexels.com/photos/6809658/pexels-photo-6809658.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Patient speaking with a receptionist at a modern clinic",
-    "url": "https://www.pexels.com/photo/6809658/",
-    "pexelsId": 6809658
-  },
-  "case-design-firm": {
-    "src": "https://images.pexels.com/photos/6580555/pexels-photo-6580555.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "alt": "Interior designers reviewing fabric swatches",
-    "url": "https://www.pexels.com/photo/6580555/",
-    "pexelsId": 6580555
+    "src": "/images/work/flowlogicai-chatbot.jpg",
+    "alt": "FlowLogicAI website with the Conversation AI chatbot open, welcoming a visitor and asking what they want to automate"
   },
   "case-ghl-routing": {
     "src": "/images/work/ghl-lead-routing.jpg",
@@ -103,5 +73,25 @@
   "case-n8n-blog": {
     "src": "/images/work/n8n-blog-system.jpg",
     "alt": "n8n workflow that researches, writes, illustrates and publishes blog posts to WordPress, then logs them in Google Sheets"
+  },
+  "case-grant": {
+    "src": "/images/work/intelicore-membership.jpg",
+    "alt": "Intelicore 3-tier membership in GoHighLevel: Grant Intelligence, Grant Matching and Turnkey Grant-Funded AI Delivery"
+  },
+  "case-intelicore-lead-routing": {
+    "src": "/images/work/intelicore-lead-routing.jpg",
+    "alt": "GoHighLevel sales call workflow that sends contracts and invoices automatically or routes leads for follow-up"
+  },
+  "case-intelicore-courses": {
+    "src": "/images/work/intelicore-courses.jpg",
+    "alt": "Intelicore Grant Intelligence course community in GoHighLevel, with channels, grant database and resources"
+  },
+  "case-fintech": {
+    "src": "/images/work/fintech-monday-payments.jpg",
+    "alt": "Monday.com payment tracking board for a fintech lender, with processed and overdue payments"
+  },
+  "case-quickbooks-monday": {
+    "src": "/images/work/quickbooks-monday-zap.jpg",
+    "alt": "Zapier workflow: when a Monday.com column changes, filter the item and create the customer in QuickBooks Online"
   }
 }
