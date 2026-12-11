@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { cases, proof } from '@/lib/content';
-import { Eyebrow, Stat } from '@/components/ui';
+import { Eyebrow, Photo, Stat } from '@/components/ui';
 import { CaseCard } from '@/components/sections';
 
 export const metadata: Metadata = {
@@ -12,10 +12,13 @@ export default function WorkPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="wrap">
-          <Eyebrow>Selected work</Eyebrow>
-          <h1>One automated system, from first lead to final payment<span className="dot">.</span></h1>
-          <p className="lead">I turn scattered tools and manual steps into one automated system for startups and growing businesses. Here is what was slowing each business down, what I built, and what changed.</p>
+        <div className="wrap about-hero">
+          <Photo id="about-portrait" label="Sofiyat Adeitan" className="portrait" />
+          <div>
+            <Eyebrow>Selected work</Eyebrow>
+            <h1>One automated system, from first lead to final payment<span className="dot">.</span></h1>
+            <p className="lead">Hi, I am Sofiyat. I turn scattered tools and manual steps into one automated system for startups and growing businesses. Here is what was slowing each business down, what I built, and what changed.</p>
+          </div>
         </div>
       </section>
       <section className="wrap proof" aria-label="Track record">

@@ -45,7 +45,7 @@ export function Photo({ id, label, className = '', style }: { id: string; label:
   const img = manifest[id];
   if (img) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={img.src} alt={img.alt} className={`photo ${className}`} style={style} loading="lazy" />;
+    return <img src={img.src} alt={img.alt} className={`photo ${className}`} style={style} loading={/hero-img|portrait/.test(className) ? 'eager' : 'lazy'} />;
   }
   return <div className={`ph ${className}`} style={style} role="img" aria-label={label}><span>{label}</span></div>;
 }
