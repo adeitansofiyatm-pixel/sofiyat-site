@@ -208,6 +208,8 @@ const allCases: Case[] = [
     tone: 'tint',
     group: 'Operations & onboarding',
     tools: ['Zapier', 'Airtable', 'Google Drive', 'Slack'],
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
   },
   {
     id: 'intelicore-task-tracker',
@@ -236,6 +238,8 @@ const allCases: Case[] = [
     result: 'Every project, deadline and budget is visible in one place.',
     tone: 'tint',
     group: 'Project management & SOPs',
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
   },
   {
     id: 'fintech',
