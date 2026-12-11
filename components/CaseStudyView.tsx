@@ -1,33 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { cases } from '@/lib/content';
+import type { Case } from '@/lib/content';
+import { site } from '@/lib/content';
 import { Badge, ButtonLink, Eyebrow, Icon } from '@/components/ui';
 import { CaseCard, CaseVisual, CtaBand } from '@/components/sections';
-import { site } from '@/lib/content';
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return cases.map((c) => ({ id: c.id }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  const c = cases.find((x) => x.id === id);
-  return c ? { title: c.title, description: `${c.t}. ${c.problem} ${c.result}`, openGraph: { title: c.title } } : {};
-}
-
-export default async function CaseStudyPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const i = cases.findIndex((x) => x.id === id);
-  if (i < 0) notFound();
-  const c = cases[i];
-  const more = [1, 2, 3].map((n) => cases[(i + n) % cases.length]);
+export default function CaseStudyView({ c, more, share = false }: { c: Case; more: Case[]; share?: boolean }) {
+  const base = share ? '/work' : '/case-studies';
   return (
     <>
       <section className="page-hero">
         <div className="wrap cs-hero">
-          <Link href="/case-studies/" className="cs-back"><Icon name="chevron-right" size={14} style={{ transform: 'rotate(180deg)' }} />All case studies</Link>
+          <Link href={`${base}/`} className="cs-back"><Icon name="chevron-right" size={14} style={{ transform: 'rotate(180deg)' }} />All case studies</Link>
           <div className="cs-meta"><Badge tone="brand">{c.tag}</Badge><span>{c.client}</span></div>
           <h1 className="cs-title">{c.title}</h1>
           <p className="cs-sub">{c.t}.</p>
@@ -95,8 +78,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
               {c.engagement && <><dt>Engagement</dt><dd>{c.engagement}</dd></>}
               {c.tools && <><dt>Tools</dt><dd><div className="tool-tags">{c.tools.map((t) => <span key={t} className="tag">{t}</span>)}</div></dd></>}
             </dl>
-            {c.video && <a className="btn btn-secondary btn-lg btn-full cs-demo" href={site.youtube} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} />Watch the demo</a>}
-            <ButtonLink href="/contact" size="lg" iconRight="chevron-right" className="btn-full">Get a system like this</ButtonLink>
+            {!share && c.video && <a className="btn btn-secondary btn-lg btn-full cs-demo" href={site.youtube} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} />Watch the demo</a>}
+            {!share && <ButtonLink href="/contact" size="lg" iconRight="chevron-right" className="btn-full">Get a system like this</ButtonLink>}
           </aside>
         </div>
       </section>
@@ -104,10 +87,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
       <section className="stage">
         <div className="wrap">
           <div className="section-head"><Eyebrow onBrand>More case studies</Eyebrow><h2 className="h-on-dark">Keep exploring.</h2></div>
-          <div className="cases cases-3">{more.map((m) => <CaseCard key={m.id} c={m} />)}</div>
+          <div className="cases cases-3">{more.map((m) => <CaseCard key={m.id} c={m} share={share} />)}</div>
         </div>
       </section>
-      <CtaBand title="Ready to stop doing this by hand?" text="Book a free audit and I will map what to automate first in your business." />
+      {!share && <CtaBand title="Ready to stop doing this by hand?" text="Book a free audit and I will map what to automate first in your business." />}
     </>
   );
 }

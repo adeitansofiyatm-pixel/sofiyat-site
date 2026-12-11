@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../design/tokens.css';
 import '../design/components/bundle.css';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { site } from '@/lib/content';
-import { siteSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,11 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="light">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
-        <a href="#main" className="skip">Skip to content</a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

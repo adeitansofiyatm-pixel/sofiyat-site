@@ -16,21 +16,22 @@ export function CaseVisual({ c, className = '' }: { c: Case; className?: string 
   );
 }
 
-export function CaseCard({ c }: { c: Case }) {
+export function CaseCard({ c, share = false }: { c: Case; share?: boolean }) {
+  const href = `${share ? '/work' : '/case-studies'}/${c.id}/`;
   return (
     <article className={`case case-${c.tone}`}>
       <CaseVisual c={c} className="case-img" />
       <div className="case-body">
         <div className="case-badges"><Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>{c.kind && <span className={`case-kind case-kind-${c.kind}`}>{c.kind === 'paid' ? 'Paid client work' : 'Sample build'}</span>}</div>
-        <h3><Link href={`/case-studies/${c.id}/`} className="case-link">{c.title}</Link></h3>
+        <h3><Link href={href} className="case-link">{c.title}</Link></h3>
         <p className="case-sub">{c.t}</p>
         <p className="case-client">{c.client}</p>
         <p className="case-problem">{c.problem}</p>
         <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
         <p className="case-result"><b>Result:</b> {c.result}</p>
         {c.review && <blockquote className="case-review">“{c.review.quote}”<cite>{c.review.by}</cite></blockquote>}
-        {(c.video || c.videos) && <a href={c.videos ? `https://youtu.be/${c.videos[0].id}` : site.youtube} target="_blank" rel="noopener noreferrer" className="case-video"><Icon name="play" size={14} />Watch the demo</a>}
-        <Link href={`/case-studies/${c.id}/`} className="case-more" aria-hidden="true" tabIndex={-1}>Read the case study<Icon name="arrow-right" size={16} /></Link>
+        {!share && (c.video || c.videos) && <a href={c.videos ? `https://youtu.be/${c.videos[0].id}` : site.youtube} target="_blank" rel="noopener noreferrer" className="case-video"><Icon name="play" size={14} />Watch the demo</a>}
+        <Link href={href} className="case-more" aria-hidden="true" tabIndex={-1}>Read the case study<Icon name="arrow-right" size={16} /></Link>
       </div>
     </article>
   );
