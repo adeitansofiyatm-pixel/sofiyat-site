@@ -292,7 +292,7 @@ export const cases: Case[] = [
     group: 'AI agents',
     tools: ['GoHighLevel', 'Conversation AI', 'GHL Calendar', 'Chat Widget'],
     kind: 'paid',
-    engagement: 'Paid contract on Upwork, May to Sep 2026',
+    engagement: 'Paid contract on Upwork, May to Sep 2026. The founder of Intelicore hired me again for this second company.',
     review: { quote: 'Working with Sofiyat is fantastic, I highly recommend her!', by: 'FlowLogicAI, 5.0 review on Upwork' },
 
   },
