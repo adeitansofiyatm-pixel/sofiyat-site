@@ -424,3 +424,14 @@ img.cs-img { height: auto; max-height: 640px; object-fit: cover; object-position
 .industry-label { font: var(--text-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-500); margin-top: 24px; }
 @media (max-width: 1024px) { .lead-proof { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 760px) { .pain-grid-2 { grid-template-columns: 1fr; } .lead-proof { padding: 20px; } }
+
+.case-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.case-kind { font: 600 12px/1 var(--font-sans); padding: 6px 10px; border-radius: 999px; }
+.case-kind-paid { background: #E3F4EA; color: #17663A; }
+.case-kind-sample { background: rgba(14,14,16,.06); color: var(--ink-700); }
+.case-brand .case-kind-sample { background: rgba(255,255,255,.15); color: #fff; }
+.case-review { margin: 16px 0 0; padding: 14px 16px; border-left: 3px solid var(--coral-500); background: rgba(255,122,61,.06); border-radius: 0 var(--radius-md) var(--radius-md) 0; font: italic 500 15px/1.5 var(--font-sans); color: var(--text-strong); }
+.case-review cite { display: block; margin-top: 6px; font: 500 13px/1.3 var(--font-sans); font-style: normal; color: var(--ink-700); }
+.cs-review { margin-left: 0; margin-right: 0; }
+.cs-review blockquote { margin-left: 0; margin-right: 0; font: 500 clamp(20px, 2.2vw, 26px)/1.4 var(--font-sans); color: var(--text-strong); margin-top: 10px; }
+.cs-review figcaption { margin-top: 10px; font: var(--text-small); color: var(--ink-700); }

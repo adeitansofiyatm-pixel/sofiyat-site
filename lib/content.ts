@@ -123,7 +123,7 @@ export const industries = [
   { key: 'finance', t: 'Finance & lending', d: 'Onboarding, loan stages, payment reminders and missing-document chasers in one workspace.' },
 ];
 
-export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean };
+export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean; kind?: 'paid' | 'sample'; engagement?: string; review?: { quote: string; by: string } };
 
 export const caseGroups = ['Lead generation & follow-up', 'AI agents', 'Operations & onboarding', 'Project management & SOPs'] as const;
 export type CaseGroup = (typeof caseGroups)[number];
@@ -141,6 +141,9 @@ export const cases: Case[] = [
     tone: 'default',
     group: 'AI agents',
     tools: ['GoHighLevel', 'n8n', 'Anthropic API'],
+    kind: 'paid',
+    engagement: 'Paid client work on Upwork, Nov 2025 to May 2026',
+
   },
   {
     id: 'intelicore-lead-routing',
@@ -154,6 +157,9 @@ export const cases: Case[] = [
     tone: 'default',
     group: 'Lead generation & follow-up',
     tools: ['GoHighLevel', 'Workflows', 'Stripe'],
+    kind: 'paid',
+    engagement: 'Paid client work on Upwork, Nov 2025 to May 2026',
+
   },
   {
     id: 'intelicore-courses',
@@ -168,6 +174,9 @@ export const cases: Case[] = [
     group: 'Operations & onboarding',
     tools: ['GoHighLevel', 'n8n', 'Email'],
     video: true,
+    kind: 'paid',
+    engagement: 'Paid client work on Upwork, Nov 2025 to May 2026',
+
   },
   {
     id: 'intelicore-task-tracker',
@@ -181,6 +190,9 @@ export const cases: Case[] = [
     tone: 'default',
     group: 'Project management & SOPs',
     tools: ['GoHighLevel'],
+    kind: 'paid',
+    engagement: 'Paid client work on Upwork, Nov 2025 to May 2026',
+
   },
   {
     id: 'ai-invoices',
@@ -194,6 +206,9 @@ export const cases: Case[] = [
     tone: 'sky',
     group: 'AI agents',
     tools: ['Claude Code', 'Airtable', 'AI'],
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
+
   },
   {
     id: 'brainard',
@@ -208,6 +223,9 @@ export const cases: Case[] = [
     group: 'Operations & onboarding',
     tools: ['Claude Code', 'Supabase', 'Stripe', 'Vercel'],
     video: true,
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
+
   },
   {
     id: 'ghl-routing',
@@ -268,11 +286,15 @@ export const cases: Case[] = [
     client: 'FlowLogicAI, automation agency (Canada)',
     t: 'A website that books calls without a form',
     problem: 'Visitors had to fill in a form and wait for a reply before they could talk to anyone.',
-    built: ['Website built inside GoHighLevel', 'Conversation AI that qualifies each visitor', 'Discovery call booked inside the chat, with confirmations', 'Sales team alerted and contact saved to the CRM'],
-    result: 'Visitors go from first chat to a booked discovery call with no waiting.',
+    built: ['Website built inside GoHighLevel, live at flowlogicai.ca', 'Conversation AI trained on a knowledge base, qualifying each visitor', 'Discovery call booked inside the chat on the GoHighLevel calendar, with confirmations', 'Two workflows that alert the sales team and save every contact to the CRM'],
+    result: 'Visitors go from first chat to a booked discovery call with no form and no waiting, 24/7. Booking numbers were not measured during the contract.',
     tone: 'default',
     group: 'AI agents',
-    tools: ['GoHighLevel', 'Conversation AI'],
+    tools: ['GoHighLevel', 'Conversation AI', 'GHL Calendar', 'Chat Widget'],
+    kind: 'paid',
+    engagement: 'Paid contract on Upwork, May to Sep 2026',
+    review: { quote: 'Working with Sofiyat is fantastic, I highly recommend her!', by: 'FlowLogicAI, 5.0 review on Upwork' },
+
   },
   {
     id: 'fintech',
@@ -299,6 +321,9 @@ export const cases: Case[] = [
     tone: 'default',
     group: 'Lead generation & follow-up',
     tools: ['GoHighLevel', 'SMS', 'Email', 'Calendar'],
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
+
   },
   {
     id: 'design-firm',
@@ -325,6 +350,9 @@ export const cases: Case[] = [
     tools: ['n8n', 'Google Sheets', 'CRM', 'Email'],
     group: 'Lead generation & follow-up',
     video: true,
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
+
   },
   {
     id: 'telegram-agent',
@@ -419,6 +447,9 @@ export const cases: Case[] = [
     tools: ['Zapier'],
     group: 'Lead generation & follow-up',
     video: true,
+    kind: 'sample',
+    engagement: 'Sample build, made to show the system working with test data',
+
   },
   {
     id: 'quickbooks-monday',

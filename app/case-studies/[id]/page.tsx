@@ -52,12 +52,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
               <Eyebrow>The result</Eyebrow>
               <p className="cs-text">{c.result}</p>
             </div>
+            {c.review && (
+              <figure className="cs-block cs-review">
+                <Eyebrow>What the client said</Eyebrow>
+                <blockquote>“{c.review.quote}”</blockquote>
+                <figcaption>{c.review.by}</figcaption>
+              </figure>
+            )}
           </div>
           <aside className="cs-side">
             <h3>Project at a glance</h3>
             <dl>
               <dt>Client</dt><dd>{c.client}</dd>
               <dt>Type of work</dt><dd>{c.tag}</dd>
+              {c.engagement && <><dt>Engagement</dt><dd>{c.engagement}</dd></>}
               {c.tools && <><dt>Tools</dt><dd><div className="tool-tags">{c.tools.map((t) => <span key={t} className="tag">{t}</span>)}</div></dd></>}
             </dl>
             {c.video && <a className="btn btn-secondary btn-lg btn-full cs-demo" href={site.youtube} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} />Watch the demo</a>}

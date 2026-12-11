@@ -6,7 +6,7 @@ import fs from 'node:fs';
 
 const PORT = 4173;
 const BASE = `http://localhost:${PORT}`;
-const pages = ['/', '/services/', '/case-studies/', '/case-studies/n8n-blog/', '/about/', '/contact/'];
+const pages = ['/', '/case-studies/chatbot/', '/services/', '/case-studies/', '/case-studies/n8n-blog/', '/about/', '/contact/'];
 const sizes = { phone: { width: 390, height: 844 }, tablet: { width: 820, height: 1180 }, desktop: { width: 1440, height: 900 } };
 
 const server = spawn('npx', ['next', 'start', '-p', String(PORT)], { stdio: 'ignore' });

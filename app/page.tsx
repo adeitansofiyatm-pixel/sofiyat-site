@@ -107,7 +107,7 @@ export default function Home() {
         </div>
       </section>
 
-      <WorkSection limit={4} />
+      <WorkSection limit={3} />
 
       {/* Tools */}
       <section className="section">

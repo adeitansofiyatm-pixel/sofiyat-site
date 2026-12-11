@@ -21,13 +21,14 @@ export function CaseCard({ c }: { c: Case }) {
     <article className={`case case-${c.tone}`}>
       <CaseVisual c={c} className="case-img" />
       <div className="case-body">
-        <Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>
+        <div className="case-badges"><Badge tone={c.tone === 'brand' ? 'onBrand' : 'brand'}>{c.tag}</Badge>{c.kind && <span className={`case-kind case-kind-${c.kind}`}>{c.kind === 'paid' ? 'Paid client work' : 'Sample build'}</span>}</div>
         <h3><Link href={`/case-studies/${c.id}/`} className="case-link">{c.title}</Link></h3>
         <p className="case-sub">{c.t}</p>
         <p className="case-client">{c.client}</p>
         <p className="case-problem">{c.problem}</p>
         <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
         <p className="case-result"><b>Result:</b> {c.result}</p>
+        {c.review && <blockquote className="case-review">“{c.review.quote}”<cite>{c.review.by}</cite></blockquote>}
         {c.video && <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="case-video"><Icon name="play" size={14} />Watch the demo</a>}
         <Link href={`/case-studies/${c.id}/`} className="case-more" aria-hidden="true" tabIndex={-1}>Read the case study<Icon name="arrow-right" size={16} /></Link>
       </div>
@@ -35,8 +36,10 @@ export function CaseCard({ c }: { c: Case }) {
   );
 }
 
+export const featuredCases = ['grant', 'chatbot', 'intelicore-lead-routing'];
+
 export function WorkSection({ limit }: { limit?: number }) {
-  const list = limit ? cases.slice(0, limit) : cases;
+  const list = limit ? featuredCases.map((id) => cases.find((c) => c.id === id)!).slice(0, limit) : cases;
   return (
     <section id="work" className="stage">
       <div className="wrap">
@@ -47,7 +50,7 @@ export function WorkSection({ limit }: { limit?: number }) {
           </div>
           <a className="btn btn-inverse btn-md" href="https://youtube.com/playlist?list=PLSP-9s5ajIug" target="_blank" rel="noopener noreferrer">Watch the walkthroughs<Icon name="play" size={16} /></a>
         </div>
-        <div className="cases">{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
+        <div className={limit ? "cases cases-3" : "cases"}>{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
         {limit && cases.length > limit && (
           <div className="cases-foot"><ButtonLink href="/case-studies/" variant="inverse" size="lg" iconRight="chevron-right">See all {cases.length} case studies</ButtonLink></div>
         )}
