@@ -123,7 +123,8 @@ export const industries = [
   { key: 'finance', t: 'Finance & lending', d: 'Onboarding, loan stages, payment reminders and missing-document chasers in one workspace.' },
 ];
 
-export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean; kind?: 'paid' | 'sample'; engagement?: string; review?: { quote: string; by: string }; draft?: boolean };
+export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean; kind?: 'paid' | 'sample'; engagement?: string; review?: { quote: string; by: string }; draft?: boolean; parts?: CasePart[]; videos?: { id: string; title: string }[] };
+export type CasePart = { t: string; built: string[]; img?: string; alt?: string; quote?: { quote: string; by: string } };
 
 export const caseGroups = ['Lead generation & follow-up', 'AI agents', 'Operations & onboarding', 'Project management & SOPs'] as const;
 export type CaseGroup = (typeof caseGroups)[number];
@@ -131,22 +132,31 @@ export type CaseGroup = (typeof caseGroups)[number];
 const allCases: Case[] = [
   {
     id: 'grant',
-    title: 'Grant-Funding Startup | GoHighLevel CRM & AI | Applicant to Member',
+    title: 'Grant-Funding Startup | Full GoHighLevel & AI System | From First Lead to Final Payment',
     tag: 'GoHighLevel + AI',
     client: 'Intelicore, grant-funding startup (Canada)',
-    t: 'Applicant to member, on one platform',
-    problem: 'The team needed one system to qualify applicants, match them to grants and deliver three service tiers.',
-    built: ['Website, 3-tier membership and online courses in GoHighLevel', '52-field intake form and 12-stage pipeline', 'Lead routing by source, with contracts sent automatically', 'Automated invoicing, paid through Stripe', 'AI grant matching and document screening with n8n and the Anthropic API'],
+    t: 'One platform, from first enquiry to paid member',
+    problem: 'Intelicore needed one system to find and qualify applicants, match them to grants, deliver three service tiers and get paid, without the team doing it all by hand.',
+    built: ['Website, 3-tier membership and online courses in GoHighLevel', 'Lead routing by source, with contracts and invoices sent automatically', 'Web research and lead generation with n8n', 'AI grant matching and document screening with n8n and the Anthropic API', 'Automated invoicing, paid through Stripe', 'A task tracker and training videos so the team runs it alone'],
     result: 'Every applicant moves from first visit to paid member on one platform, from first lead to final payment. Rehired 3 times over an 806-hour build, with three 5-star reviews.',
     tone: 'default',
     group: 'AI agents',
-    tools: ['GoHighLevel', 'n8n', 'Anthropic API'],
+    tools: ['GoHighLevel', 'n8n', 'Anthropic API', 'Stripe', 'Supabase', 'Apollo.io'],
     kind: 'paid',
-    engagement: 'Paid client work on Upwork, Nov 2025 to May 2026',
-
+    engagement: 'Paid client work on Upwork, Nov 2025 to May 2026. 806 hours, rehired 3 times',
+    review: { quote: 'The form to call routing is so very nice.', by: 'Scott Holmes, Principal AI Architect, IntelicoreAI (email, Nov 2025)' },
+    parts: [
+      { t: 'Finding leads: web research and lead generation', built: ['n8n workflow started on a schedule or by a keyword', 'Research across TikTok, Instagram, Apollo.io, Yellow Pages and Google', 'Name, profile link, industry, bio and phone parsed and filtered', 'Clean leads sent to Google Sheets, Airtable or the CRM'] },
+      { t: 'Every lead routed, followed up and contracted', built: ['Leads from Bark, Google Ads and SEO each get an owner and an instant team alert', 'Follow-up that changes by lead source', 'Routing after the sales call, qualified or disqualified', 'Contracts and invoices sent automatically'], img: '/images/work/intelicore-lead-routing.jpg', alt: 'GoHighLevel sales call workflow that sends contracts and invoices automatically', quote: { quote: 'The form to call routing is so very nice.', by: 'Scott Holmes, IntelicoreAI' } },
+      { t: 'Membership: three service tiers', built: ['Free, Grant Matching and Turnkey tiers as GoHighLevel community groups', '52-field intake form and 12-stage pipeline', 'Access unlocked automatically when payment clears'], img: '/images/work/intelicore-membership.jpg', alt: 'Intelicore 3-tier membership groups in GoHighLevel' },
+      { t: 'Online courses, sign-up to access in seconds', built: ['Website with a pricing page', 'Online courses with free and paid access', 'Welcome email and group access sent automatically', 'Pipeline opportunity and sales call alert created on sign-up'], img: '/images/work/intelicore-courses.jpg', alt: 'Intelicore Grant Intelligence course community in GoHighLevel' },
+      { t: 'AI grant matching and screening', built: ['n8n and the Anthropic API match each applicant to suitable grants', 'Submitted documents screened automatically', 'Approved applicants stored in Supabase'] },
+      { t: 'Final payment and a team that runs it alone', built: ['Invoices created in GoHighLevel and paid through Stripe', 'A Task Tracker pipeline with 6 stages, owners, due dates and sub-tasks', 'Recorded training videos so the team runs it without me'] },
+    ],
   },
   {
     id: 'intelicore-lead-routing',
+    draft: true,
     title: 'Grant-Funding Startup | GoHighLevel Lead Routing | Lead to Contract',
     tag: 'GoHighLevel workflow',
     client: 'Intelicore, grant-funding startup (Canada)',
@@ -174,6 +184,7 @@ const allCases: Case[] = [
     tone: 'default',
     group: 'AI agents',
     tools: ['GoHighLevel', 'Conversation AI', 'GHL Calendar', 'Chat Widget'],
+    videos: [{ id: 'lTencLt-pRE', title: 'I Built a GHL Website + AI Chatbot System that Qualifies Leads & Books Appointments Automatically' }],
     kind: 'paid',
     engagement: 'Paid contract on Upwork, May to Sep 2026. The founder of Intelicore hired me again for this second company.',
     review: { quote: 'Working with Sofiyat is fantastic, I highly recommend her!', by: 'FlowLogicAI, 5.0 review on Upwork' },
@@ -181,6 +192,7 @@ const allCases: Case[] = [
   },
   {
     id: 'intelicore-courses',
+    draft: true,
     title: 'Grant-Funding Startup | GoHighLevel Online Courses | Sign-Up to Access in Seconds',
     tag: 'GoHighLevel + n8n',
     client: 'Intelicore, grant-funding startup (Canada)',
@@ -213,6 +225,7 @@ const allCases: Case[] = [
   },
   {
     id: 'intelicore-task-tracker',
+    draft: true,
     title: 'Startup Team | GoHighLevel Task Tracker | No Stuck Work',
     tag: 'Project management',
     client: 'Intelicore, grant-funding startup (Canada)',
@@ -269,6 +282,7 @@ const allCases: Case[] = [
   },
   {
     id: 'ai-leadgen',
+    draft: true,
     title: 'Grant Expert Company | n8n Web Research & Lead Generation | Fresh Leads Without Manual Searching',
     tag: 'Web research + lead generation',
     client: 'Grant expert company',

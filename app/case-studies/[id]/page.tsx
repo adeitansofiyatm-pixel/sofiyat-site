@@ -48,6 +48,33 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
               <Eyebrow>What I built</Eyebrow>
               <ul className="checks checks-lg">{c.built.map((b) => <li key={b}><Icon name="check" size={18} />{b}</li>)}</ul>
             </div>
+            {c.parts && (
+              <div className="cs-block">
+                <Eyebrow>The system, part by part</Eyebrow>
+                <div className="cs-parts">
+                  {c.parts.map((pt, n) => (
+                    <section key={pt.t} className="cs-part">
+                      <h3><span className="cs-part-num">{n + 1}</span>{pt.t}</h3>
+                      <ul className="checks">{pt.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
+                      {pt.img && <img src={pt.img} alt={pt.alt || pt.t} className="cs-part-img" loading="lazy" />}
+                      {pt.quote && <blockquote className="case-review">“{pt.quote.quote}”<cite>{pt.quote.by}</cite></blockquote>}
+                    </section>
+                  ))}
+                </div>
+              </div>
+            )}
+            {c.videos && (
+              <div className="cs-block">
+                <Eyebrow>Watch the build</Eyebrow>
+                <div className="cs-videos">
+                  {c.videos.map((v) => (
+                    <div key={v.id} className="cs-video">
+                      <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.title} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="cs-block cs-result">
               <Eyebrow>The result</Eyebrow>
               <p className="cs-text">{c.result}</p>

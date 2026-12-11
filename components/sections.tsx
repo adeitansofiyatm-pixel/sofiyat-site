@@ -29,14 +29,14 @@ export function CaseCard({ c }: { c: Case }) {
         <ul className="checks">{c.built.map((b) => <li key={b}><Icon name="check" size={16} />{b}</li>)}</ul>
         <p className="case-result"><b>Result:</b> {c.result}</p>
         {c.review && <blockquote className="case-review">“{c.review.quote}”<cite>{c.review.by}</cite></blockquote>}
-        {c.video && <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="case-video"><Icon name="play" size={14} />Watch the demo</a>}
+        {(c.video || c.videos) && <a href={c.videos ? `https://youtu.be/${c.videos[0].id}` : site.youtube} target="_blank" rel="noopener noreferrer" className="case-video"><Icon name="play" size={14} />Watch the demo</a>}
         <Link href={`/case-studies/${c.id}/`} className="case-more" aria-hidden="true" tabIndex={-1}>Read the case study<Icon name="arrow-right" size={16} /></Link>
       </div>
     </article>
   );
 }
 
-export const featuredCases = ['grant', 'chatbot', 'intelicore-lead-routing'];
+export const featuredCases = ['grant', 'chatbot', 'executive-assistant'];
 
 export function WorkSection({ limit }: { limit?: number }) {
   const list = limit ? featuredCases.map((id) => cases.find((c) => c.id === id)!).slice(0, limit) : cases;
