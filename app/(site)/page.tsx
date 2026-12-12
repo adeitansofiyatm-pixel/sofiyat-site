@@ -1,7 +1,7 @@
 import { industries, pains, proof, site } from '@/lib/content';
 import { Badge, ButtonLink, Eyebrow, Icon, Photo, Stat } from '@/components/ui';
 import ToolsGrid from '@/components/ToolsGrid';
-import { ContactSection, Process, Reviews, ServiceCards, WorkSection } from '@/components/sections';
+import { ContactSection, Process, Reviews, ServiceCards, WorkSection, EntryOffer } from '@/components/sections';
 
 export default function Home() {
   return (
@@ -90,7 +90,8 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <Eyebrow>Who I work with</Eyebrow>
-            <h2>For startups and growing businesses <span className="soft">whose leads, clients, tasks and payments are stuck in scattered tools and manual steps.</span></h2>
+            <h2>Startups, growing businesses and commercial service companies <span className="soft">that want more business customers and a follow-up process that never forgets.</span></h2>
+            <p className="industry-sub">Including cleaning, facilities and property services, plus every business whose leads, clients, tasks and payments are stuck in scattered tools and manual steps.</p>
             <p className="industry-label">Businesses I have built for</p>
           </div>
           <div className="industry-grid">
@@ -106,6 +107,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <EntryOffer />
 
       <WorkSection limit={3} />
 

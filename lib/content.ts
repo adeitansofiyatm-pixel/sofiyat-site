@@ -41,6 +41,15 @@ export const services = [
     tools: ['Flowcharts', 'Google Docs', 'Loom'],
   },
   {
+    slug: 'lead-generation',
+    icon: 'target',
+    t: 'B2B lead generation & outreach',
+    short: 'The right business customers found, contacted and followed up.',
+    long: 'I find the businesses most likely to buy from you, reach out to them with short, personal messages, and track every reply in one CRM pipeline, so no opportunity goes cold.',
+    gets: ['An ideal customer profile and a researched prospect list', 'A short, personal outreach sequence, sent only after your approval', 'A CRM pipeline with follow-up reminders, from first contact to quote or site visit'],
+    tools: ['LinkedIn', 'Google Maps', 'Apollo.io', 'Airtable', 'GoHighLevel', 'n8n'],
+  },
+  {
     slug: 'crm',
     icon: 'layout-dashboard',
     t: 'CRM setup & clean-up',
@@ -86,15 +95,6 @@ export const services = [
     tools: ['Monday.com', 'ClickUp', 'Trello', 'Airtable', 'Asana'],
   },
   {
-    slug: 'lead-generation',
-    icon: 'target',
-    t: 'Lead generation & outreach',
-    short: 'A steady supply of the right prospects, without manual searching.',
-    long: 'Prospect lists built from LinkedIn, Apollo, directories and social profiles, enriched, scored and pushed into your CRM or outreach tool every week.',
-    gets: ['Targeted prospect lists, enriched and cleaned', 'AI lead scoring so the best leads come first', 'Outreach sequences connected to your CRM'],
-    tools: ['Apollo.io', 'Clay', 'PhantomBuster', 'Apify', 'Instantly', 'Lemlist'],
-  },
-  {
     slug: 'finance-reporting',
     icon: 'chart-line',
     t: 'Finance & reporting automation',
@@ -113,6 +113,11 @@ export const services = [
     tools: ['Google Workspace', 'Microsoft 365', 'Calendly', 'Slack', 'Notion', 'Canva'],
   },
 ];
+
+export const entryOffer = {
+  t: 'Start small: Lead & Follow-up Setup',
+  d: 'One service area, one customer type, 30 to 50 researched prospects, one outreach sequence and a simple CRM pipeline. A clear pilot to test the process before anything bigger.',
+};
 
 export const industries = [
   { key: 'clinic', t: 'Clinics, med spas & wellness', d: 'Missed-call text-back, booking, reminders and no-show recovery, with no medical details in messages.' },

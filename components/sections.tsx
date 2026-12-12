@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { cases, reviews, steps, services, site, type Case } from '@/lib/content';
+import { cases, reviews, steps, services, site, type Case, entryOffer } from '@/lib/content';
 import manifest from '@/lib/images.json';
 import { Badge, ButtonLink, Eyebrow, Icon, Photo, Quote } from './ui';
 import ContactForm from './ContactForm';
@@ -138,6 +138,24 @@ export function ContactSection({ source, heading = "Let's fix your follow-up." }
         </div>
         <div className="contact-card">
           <ContactForm source={source} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EntryOffer() {
+  return (
+    <section className="section section-tight">
+      <div className="wrap">
+        <div className="entry-offer">
+          <span className="entry-icon"><Icon name="target" size={26} /></span>
+          <div>
+            <Eyebrow>Entry offer</Eyebrow>
+            <h2 className="entry-title">{entryOffer.t}</h2>
+            <p>{entryOffer.d}</p>
+          </div>
+          <ButtonLink href="/contact" size="lg" iconRight="chevron-right">Ask about a pilot</ButtonLink>
         </div>
       </div>
     </section>

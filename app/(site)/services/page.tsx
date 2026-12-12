@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { faqs, industries, services } from '@/lib/content';
 import { ButtonLink, Eyebrow, Icon, Photo } from '@/components/ui';
-import { CtaBand, Process } from '@/components/sections';
+import { CtaBand, EntryOffer, Process } from '@/components/sections';
 import { faqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -30,6 +30,8 @@ export default function ServicesPage() {
           {services.map((s) => <a key={s.slug} href={`#${s.slug}`}>{s.t}</a>)}
         </nav>
       </section>
+
+      <EntryOffer />
 
       <section className="section">
         <div className="wrap svc-list">
