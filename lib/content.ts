@@ -214,6 +214,27 @@ const allCases: Case[] = [
 
   },
   {
+    id: 'lead-scoring',
+    title: 'B2B Marketing Agency (GCC) | GoHighLevel & n8n Lead Scoring | From Form to Scored Lead',
+    tag: 'Lead qualification',
+    client: 'B2B marketing agency (GCC)',
+    t: 'Every new lead scored, graded and sorted before anyone calls',
+    problem: 'The business wanted to find and qualify leads before it had a sales process. Nothing existed yet: no lead form, no way to tell a serious business from a weak one, and no rules for who to follow up with first.',
+    built: ['Lead form questions mapped: business type, role, current lead sources and company size', 'Scoring rules written: points for a working business website, a LinkedIn company page, a business email and company size, with penalties for Gmail or Yahoo and no working site', 'GoHighLevel form and a workflow that sorts every lead into 3 tiers by score and tags them', 'Self-hosted n8n on a VPS with Docker: saves each lead to Airtable, reads the company website and asks OpenAI to score it', 'SPF, DKIM and DMARC set up so emails from the domain are less likely to land in spam'],
+    result: 'The scoring rules, GoHighLevel form, tier workflow, n8n server and AI scoring flow were built and tested. The client stopped the project before launch, so live results were not measured. In the August 2025 demo rebuild, test leads came out with a score and an Accept or Reject decision in a Google Sheet.',
+    tone: 'default',
+    group: 'Lead generation & follow-up',
+    tools: ['GoHighLevel', 'n8n', 'OpenAI', 'Airtable', 'Docker', 'Google Sheets'],
+    kind: 'paid',
+    engagement: 'Paid client work, July 2025. A B2B marketing agency owner in the GCC found me on LinkedIn and hired me. Demo rebuild in n8n, August 2025. Video walkthrough available on request.',
+    parts: [
+      { t: 'The scoring rules', built: ['Working business website +10, LinkedIn company page +10, business email +5, plus points by company size', 'Gmail or Yahoo address -10, no working site -15', 'Points add up to a total score and a lead grade'], img: '/images/work/leadscore-rules.jpg', alt: 'Lead qualification scoring rules table for website, LinkedIn page and email type' },
+      { t: 'Sorted in GoHighLevel', built: ['Form built inside the client\'s GoHighLevel account', 'Workflow sorts each lead into 3 tiers: 50 to 70, 30 to 50 and under 30', 'Tags tell the team who to call first'] },
+      { t: 'AI website scoring in n8n', built: ['Form entry in, company domain pulled out', 'Company website read and scored by OpenAI', 'Scored lead saved with a total score and an Accept or Reject decision'], img: '/images/work/leadscore-n8n-flow.jpg', alt: 'n8n lead scoring workflow from form submission to scored leads sheet' },
+      { t: 'The scored leads (demo rebuild, test data)', built: ['Each test lead gets a lead score and a decision', 'Ready for the sales team to call the best leads first'], img: '/images/work/leadscore-sheet.jpg', alt: 'Google Sheet of test leads with lead score and Accept or Reject decision' },
+    ],
+  },
+  {
     id: 'onboarding',
     title: 'Startup | Zapier Client Onboarding | Zero Manual Steps',
     tag: 'Client onboarding',

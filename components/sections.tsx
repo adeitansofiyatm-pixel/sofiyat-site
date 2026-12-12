@@ -37,7 +37,7 @@ export function CaseCard({ c, share = false }: { c: Case; share?: boolean }) {
   );
 }
 
-export const featuredCases = ['grant', 'chatbot', 'executive-assistant'];
+export const featuredCases = ['grant', 'lead-scoring', 'chatbot'];
 
 export function WorkSection({ limit }: { limit?: number }) {
   const list = limit ? featuredCases.map((id) => cases.find((c) => c.id === id)!).slice(0, limit) : cases;

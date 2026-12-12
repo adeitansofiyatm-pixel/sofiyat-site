@@ -93,5 +93,9 @@
   "case-quickbooks-monday": {
     "src": "/images/work/quickbooks-monday-zap.jpg",
     "alt": "Zapier workflow: when a Monday.com column changes, filter the item and create the customer in QuickBooks Online"
+  },
+  "case-lead-scoring": {
+    "src": "/images/work/leadscore-n8n-flow.jpg",
+    "alt": "n8n lead scoring flow: form submission, scrape website, HTML, website content scoring, main scoring agent, scored leads sheet"
   }
 }
