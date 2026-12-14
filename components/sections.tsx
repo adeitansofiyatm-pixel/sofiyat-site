@@ -37,7 +37,7 @@ export function CaseCard({ c, share = false }: { c: Case; share?: boolean }) {
   );
 }
 
-export const featuredCases = ['grant', 'lead-scoring', 'chatbot'];
+export const featuredCases = ['lead-scoring', 'grant', 'fintech', 'gomailer'];
 
 export function WorkSection({ limit }: { limit?: number }) {
   const list = limit ? featuredCases.map((id) => cases.find((c) => c.id === id)!).slice(0, limit) : cases;
@@ -48,10 +48,11 @@ export function WorkSection({ limit }: { limit?: number }) {
           <div>
             <Eyebrow onBrand>Selected work</Eyebrow>
             <h2 className="h-on-dark">Real systems for real businesses.</h2>
+            {limit && <p className="work-sub">Real builds below. Each one shows what was broken, what I built, and the tools I used.</p>}
           </div>
           <a className="btn btn-inverse btn-md" href="https://youtube.com/playlist?list=PLSP-9s5ajIug" target="_blank" rel="noopener noreferrer">Watch the walkthroughs<Icon name="play" size={16} /></a>
         </div>
-        <div className={limit ? "cases cases-3" : "cases"}>{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
+        <div className={limit === 3 ? "cases cases-3" : "cases"}>{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
         {limit && cases.length > limit && (
           <div className="cases-foot"><ButtonLink href="/case-studies/" variant="inverse" size="lg" iconRight="chevron-right">See all {cases.length} case studies</ButtonLink></div>
         )}
@@ -119,7 +120,7 @@ export function ServiceCards({ limit }: { limit?: number }) {
   );
 }
 
-export function ContactSection({ source, heading = "Let's fix your follow-up." }: { source: string; heading?: string }) {
+export function ContactSection({ source, heading = "Let's fix your follow-up.", intro = 'Tell me what you are working with. I will reply within 24 hours with where I would start and what it would fix first. No hard sell.' }: { source: string; heading?: string; intro?: string }) {
   return (
     <section id="contact" className="section section-contact">
       <div className="wrap contact-grid">
@@ -127,9 +128,9 @@ export function ContactSection({ source, heading = "Let's fix your follow-up." }
           <div>
             <Eyebrow>Free operations audit</Eyebrow>
             <h2>{heading}</h2>
-            <p className="lead">Tell me what you are working with. I will reply within 24 hours with where I would start and what it would fix first. No hard sell.</p>
+            <p className="lead">{intro}</p>
             <ul className="checks checks-lg">
-              <li><Icon name="check" size={18} />A 30-minute call to map your current process</li>
+              <li><Icon name="check" size={18} />A 20-minute call to map your current process</li>
               <li><Icon name="check" size={18} />The three fixes that would save you the most time</li>
               <li><Icon name="check" size={18} />A clear quote before any work starts</li>
             </ul>
@@ -172,7 +173,7 @@ export function CtaBand({ title, text }: { title: string; text: string }) {
             <p>{text}</p>
           </div>
           <div className="cta-actions">
-            <ButtonLink href="/contact" variant="inverse" size="lg" iconRight="chevron-right">Book a free audit</ButtonLink>
+            <ButtonLink href="/contact" variant="inverse" size="lg" iconRight="chevron-right">Book a 20-minute call</ButtonLink>
             <ButtonLink href="/services" variant="deep" size="lg">See services</ButtonLink>
           </div>
         </div>

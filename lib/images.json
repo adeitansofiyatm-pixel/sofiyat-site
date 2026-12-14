@@ -97,5 +97,9 @@
   "case-lead-scoring": {
     "src": "/images/work/leadscore-n8n-flow.jpg",
     "alt": "n8n lead scoring flow: form submission, scrape website, HTML, website content scoring, main scoring agent, scored leads sheet"
+  },
+  "case-gomailer": {
+    "src": "/images/work/gomailer-airtable.jpg",
+    "alt": "Go-Mailer Airtable base: South Africa lead list with 500 leads, job titles shown and contact details blurred"
   }
 }

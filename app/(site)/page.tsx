@@ -15,9 +15,10 @@ export default function Home() {
               <Badge tone="onBrand">Upwork Top Rated</Badge>
             </div>
             <div>
-              <p className="hero-kicker">For startups and growing businesses</p>
+              <p className="hero-kicker">Operations & Sales Automation Specialist</p>
               <h1 className="hero-title">One automated system, <span className="hl">from first lead to final payment.</span></h1>
-              <p className="hero-sub">I turn scattered tools and manual steps into one automated system for startups and growing businesses, so no lead, client or payment slips through the cracks.</p>
+              <p className="hero-sub">I turn scattered tools and manual steps into one automated system for startups and growing businesses, from first lead to final payment.</p>
+              <p className="hero-focus"><Icon name="target" size={16} />Focus: lead research, scoring and follow-up</p>
               <div className="hero-ctas">
                 <ButtonLink href="#contact" variant="inverse" size="lg" iconRight="chevron-right">Book a free audit</ButtonLink>
                 <ButtonLink href="#work" variant="deep" size="lg">See my work</ButtonLink>
@@ -49,6 +50,10 @@ export default function Home() {
       {/* Proof bar */}
       <section className="wrap proof" aria-label="Track record">
         {proof.map((p) => <Stat key={p.label} value={p.value} unit={p.unit} label={p.label} />)}
+      </section>
+      <section className="wrap proof-quote-wrap" aria-label="Client review">
+        <p className="proof-row">Top Rated on Upwork · 5.0 rating · 100% Job Success · Rehired 3 times by the same client</p>
+        <blockquote className="proof-quote">“Absolutely brilliant at GHL, automations, and voice agents, she's my top choice for any work I need done.”<cite>Scott Holmes, grant-funding startup, Canada (Upwork review)</cite></blockquote>
       </section>
 
       {/* Problem */}
@@ -110,7 +115,7 @@ export default function Home() {
 
       <EntryOffer />
 
-      <WorkSection limit={3} />
+      <WorkSection limit={4} />
 
       {/* Tools */}
       <section className="section">
@@ -126,7 +131,7 @@ export default function Home() {
 
       <Reviews />
       <Process />
-      <ContactSection source="home" />
+      <ContactSection source="home" heading="Are your leads, clients and payments spread across too many tools?" intro="Book a 20-minute call and I will show you where the manual steps are." />
     </>
   );
 }
