@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { cases, reviews, steps, services, site, type Case, entryOffer } from '@/lib/content';
+import { cases, reviews, scottTestimonial, steps, services, site, type Case, type Testimonial, entryOffer } from '@/lib/content';
 import manifest from '@/lib/images.json';
 import { Badge, ButtonLink, Eyebrow, Icon, Photo, Quote } from './ui';
 import ContactForm from './ContactForm';
@@ -61,6 +61,16 @@ export function WorkSection({ limit }: { limit?: number }) {
   );
 }
 
+export function FeaturedTestimonial({ t, className = '' }: { t: Testimonial; className?: string }) {
+  return (
+    <figure className={`testimonial-feature ${className}`}>
+      <div className="quote-mark" aria-hidden="true">“</div>
+      <blockquote>{t.paragraphs.map((p) => <p key={p}>{p}</p>)}</blockquote>
+      <figcaption><span className="stars" aria-label="5 out of 5">★★★★★</span>{t.by}</figcaption>
+    </figure>
+  );
+}
+
 export function Reviews() {
   return (
     <section className="section">
@@ -69,6 +79,7 @@ export function Reviews() {
           <Eyebrow>Client reviews</Eyebrow>
           <h2>Clients come back. <span className="soft">Most of my work is rehires across project phases.</span></h2>
         </div>
+        <FeaturedTestimonial t={scottTestimonial} />
         <div className="reviews">
           {reviews.map((r, i) => <Quote key={i} author={r.author} role={r.role} tone={i === 0 ? 'sky' : 'white'}>{r.quote}</Quote>)}
         </div>

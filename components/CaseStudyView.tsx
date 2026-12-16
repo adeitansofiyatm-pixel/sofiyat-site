@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Case } from '@/lib/content';
 import { site } from '@/lib/content';
 import { Badge, ButtonLink, Eyebrow, Icon } from '@/components/ui';
-import { CaseCard, CaseVisual, CtaBand } from '@/components/sections';
+import { CaseCard, CaseVisual, CtaBand, FeaturedTestimonial } from '@/components/sections';
 
 export default function CaseStudyView({ c, more, share = false }: { c: Case; more: Case[]; share?: boolean }) {
   const base = share ? '/work' : '/case-studies';
@@ -68,6 +68,12 @@ export default function CaseStudyView({ c, more, share = false }: { c: Case; mor
                 <blockquote>“{c.review.quote}”</blockquote>
                 <figcaption>{c.review.by}</figcaption>
               </figure>
+            )}
+            {c.testimonial && (
+              <div className="cs-block">
+                <Eyebrow>In the client's own words</Eyebrow>
+                <FeaturedTestimonial t={c.testimonial} className="testimonial-in-case" />
+              </div>
             )}
           </div>
           <aside className="cs-side">
