@@ -128,7 +128,23 @@ export const industries = [
   { key: 'finance', t: 'Finance & lending', d: 'Onboarding, loan stages, payment reminders and missing-document chasers in one workspace.' },
 ];
 
-export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean; kind?: 'paid' | 'sample'; engagement?: string; review?: { quote: string; by: string }; draft?: boolean; parts?: CasePart[]; videos?: { id: string; title: string }[] };
+export type Case = { id: string; title: string; tag: string; client: string; t: string; problem: string; built: string[]; result: string; tone: 'brand' | 'sky' | 'default' | 'tint'; tools?: string[]; group?: CaseGroup; video?: boolean; kind?: 'paid' | 'sample'; engagement?: string; review?: { quote: string; by: string }; testimonial?: Testimonial; draft?: boolean; parts?: CasePart[]; videos?: { id: string; title: string }[] };
+// A client's full written testimonial, kept word for word. by = the name and company as the client signed it.
+export type Testimonial = { paragraphs: string[]; by: string };
+
+// Sent by Scott Holmes by email on Dec 9 2026. His words exactly; only the spelling of my name in paragraph 3 is fixed (he wrote "Sofiyata").
+export const scottTestimonial: Testimonial = {
+  paragraphs: [
+    "I've worked with Sofiyat on three separate projects, and there's a good reason I keep coming back to her.",
+    'Before we started working together, much of our tracking was manual. Information would get lost in emails, and keeping track of everything was becoming increasingly difficult as the business grew.',
+    "Sofiyat took the time to understand our business and what we needed. She's dependable, takes ownership of her work and is willing to work through challenges with us.",
+    'Our largest project involved over 800 hours of development. We went from manually tracking information to having a centralized platform that manages the process from the initial application through to automated invoicing in Stripe.',
+    'We now have better visibility into our business, less manual work and no longer need to rely on searching through emails to find information.',
+    "I've genuinely enjoyed working with Sofiyat, wouldn't hesitate to recommend her and look forward to working with her again.",
+  ],
+  by: 'Scott Holmes, IntelicoreAI',
+};
+
 export type CasePart = { t: string; built: string[]; img?: string; alt?: string; quote?: { quote: string; by: string } };
 
 export const caseGroups = ['Lead generation & follow-up', 'AI agents', 'Operations & onboarding', 'Project management & SOPs'] as const;
@@ -150,6 +166,7 @@ const allCases: Case[] = [
     kind: 'paid',
     engagement: 'Paid client work on Upwork, Nov 2025 to May 2026. 806 hours, rehired 3 times',
     review: { quote: 'Sofiyat is an absolute joy to work with, she is absolutely brilliant at GHL, automations, and voice agents, she\'s my top choice for any work I need done, as you can see by my rehires.', by: 'Scott Holmes, IntelicoreAI. Upwork review, 5.0, Jan 2026' },
+    testimonial: scottTestimonial,
     parts: [
       { t: 'Finding leads: web research and lead generation', built: ['n8n workflow started on a schedule or by a keyword', 'Research across TikTok, Instagram, Apollo.io, Yellow Pages and Google', 'Name, profile link, industry, bio and phone parsed and filtered', 'Clean leads sent to Google Sheets, Airtable or the CRM'] },
       { t: 'Every lead routed, followed up and contracted', built: ['Leads from Bark, Google Ads and SEO each get an owner and an instant team alert', 'Follow-up that changes by lead source', 'Routing after the sales call, qualified or disqualified', 'Contracts and invoices sent automatically'], img: '/images/work/intelicore-lead-routing.jpg', alt: 'GoHighLevel sales call workflow that sends contracts and invoices automatically', quote: { quote: 'The form to call routing is so very nice.', by: 'Scott Holmes, IntelicoreAI' } },
